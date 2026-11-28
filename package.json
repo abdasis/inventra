@@ -1,0 +1,24 @@
+{
+    "name": "inventra",
+    "private": true,
+    "type": "module",
+    "workspaces": [
+        "apps/web"
+    ],
+    "scripts": {
+        "dev": "bun run --filter @inventra/web dev",
+        "dev:web": "bun run --filter @inventra/web dev",
+        "dev:api": "php -S 127.0.0.1:8091 -t apps/api/public apps/api/public/index.php",
+        "build": "bun run --filter @inventra/web build",
+        "typecheck": "bun run --filter @inventra/web typecheck",
+        "api:test": "php apps/api/tests/run_tests.php",
+        "e2e": "cypress run --browser chrome",
+        "e2e:open": "cypress open",
+        "verify": "bun run typecheck && bun run e2e"
+    },
+    "devDependencies": {
+        "@types/node": "22.10.0",
+        "cypress": "16.2.1",
+        "typescript": "5.9.3"
+    }
+}

@@ -8,6 +8,29 @@
 stages:
 - test
 - secret-detection
+
+# Backend: seluruh skrip test API (SQLite in-memory, tanpa server MySQL).
+backend-test:
+  stage: test
+  image: composer:2
+  script:
+  - composer install --no-interaction --no-progress
+  - composer test
+  rules:
+  - exists:
+    - composer.json
+
+# Frontend: typecheck TypeScript tanpa build produksi.
+frontend-typecheck:
+  stage: test
+  image: oven/bun:1
+  script:
+  - bun install --frozen-lockfile
+  - bun run typecheck
+  rules:
+  - exists:
+    - package.json
+
 sast:
   stage: test
 include:

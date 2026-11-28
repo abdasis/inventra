@@ -1,5 +1,9 @@
 # Inventra Git Ignore
-/vendor/
+node_modules/
+vendor/
+dist/
+*.local
+*.tsbuildinfo
 .env
 *.log
 *.sqlite
@@ -7,3 +11,9 @@
 .DS_Store
 .idea/
 .vscode/
+
+# Cypress artifacts
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+cypress/failures/

@@ -9,8 +9,7 @@
     "autoload": {
         "psr-4": {
             "Inventra\\Core\\": "apps/api/src/Core/",
-            "Inventra\\Api\\": "apps/api/src/",
-            "Inventra\\Web\\": "apps/web/src/"
+            "Inventra\\Api\\": "apps/api/src/"
         }
     },
     "scripts": {
@@ -19,7 +18,7 @@
             "@php -r \"is_file('.env') || copy('.env.example', '.env');\"",
             "@php apps/api/database/migrate.php --seed"
         ],
-        "serve": "@php -S 127.0.0.1:8090 -t apps/web/public apps/web/public/index.php",
+        "serve": "@php -S 127.0.0.1:8091 -t apps/api/public apps/api/public/index.php",
         "migrate": "@php apps/api/database/migrate.php",
         "test": [
             "@php apps/api/tests/run_tests.php",
@@ -35,12 +34,9 @@
             "@php apps/api/tests/maintenance_check.php",
             "@php apps/api/tests/disposal_check.php",
             "@php apps/api/tests/report_check.php",
-            "@php apps/api/tests/contract_snapshot.php",
-            "@php apps/web/tests/page_snapshot.php",
-            "@php apps/web/tests/redirect_check.php"
+            "@php apps/api/tests/contract_snapshot.php"
         ],
-        "test:record-contract": "@php apps/api/tests/contract_snapshot.php --record",
-        "test:record-pages": "@php apps/web/tests/page_snapshot.php --record"
+        "test:record-contract": "@php apps/api/tests/contract_snapshot.php --record"
     },
     "config": {
         "optimize-autoloader": true,

@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: inventra-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: inventra_db
+      MYSQL_USER: inventra_user
+      MYSQL_PASSWORD: inventra_secret
+    ports:
+      - "3312:3306"
+    volumes:
+      - inventra-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uinventra_user -pinventra_secret --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  inventra-mysql-data:

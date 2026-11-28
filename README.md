@@ -1,16 +1,16 @@
 # INVENTRA — Modern Office Asset & Inventory Management Monorepo
 
-Inventra adalah sistem manajemen inventaris dan aset kantor modern berbasis monorepo PHP, Bootstrap 5, jQuery, dan MySQL. Dirancang untuk pengelolaan seluruh aset fisik perusahaan mulai dari pengadaan, penempatan ruangan, serah terima/peminjaman (checkout), pengembalian (checkin), perbaikan, hingga log mutasi aset terpusat.
+Inventra adalah sistem manajemen inventaris dan aset kantor modern berbasis monorepo PHP, React, dan MySQL. Antarmuka SPA React memakai API JSON `/api/v1` dengan Bearer token. Sistem menangani pengadaan, penempatan ruangan, serah terima/peminjaman (checkout), pengembalian (checkin), perbaikan, hingga log mutasi aset terpusat.
 
 ---
 
 ## 1. Tech Stack & Versi Terbaru
 
-- **Backend / Core**: PHP 8.4+ / PHP 8.5 (Strict types, readonly DTOs, PHP Enums, PSR-4 monorepo autoloading)
-- **Frontend UI**: Bootstrap 5.3.8 (via Context7 latest jsDelivr bundle + Popper) & Bootstrap Icons 1.11.3
-- **Client Scripting**: jQuery 3.7.1 (AJAX dynamic tables, modal forms, live filters)
-- **Database**: MySQL 8.4 LTS (InnoDB, utf8mb4, relational integrity foreign keys)
-- **Dev Tooling**: Composer script (`composer setup`, `composer serve`, `composer migrate`)
+- **Backend / Core**: PHP 8.3–8.5 (strict types, readonly DTO, PHP Enum, PSR-4)
+- **API**: JSON `/api/v1`, envelope `{data}` / `{error}`, autentikasi Bearer token
+- **Frontend**: React 19 + Vite + Tailwind v4 + Radix, SPA di `apps/web`
+- **Database**: MySQL 8 (InnoDB, utf8mb4, foreign key)
+- **Dev Tooling**: Composer (autoload + test backend), bun workspace (frontend + typecheck)
 
 ---
 
@@ -32,58 +32,41 @@ inventra/
 │   │   │   │   ├── Actions/{Category,Unit,Item,Location,Employee,Supplier}/
 │   │   │   │   │                      # Create/Update/DeleteAction per entitas master data
 │   │   │   │   ├── Actions/User/      # Create/Update/Delete/ToggleUserActive + GuardLastActiveAdmin
-│   │   │   │   ├── Auth/              # Auth session & Csrf
+│   │   │   │   ├── Auth/              # Penampung user request (Auth) untuk Bearer token
 │   │   │   │   ├── Database/          # Connection.php (PDO MySQL, w/ fallback)
 │   │   │   │   ├── DTO/               # AssetDTO, ItemDTO (readonly), UserDTO (bentuk siap tampil)
 │   │   │   │   ├── Enums/             # AssetStatus, AssetCondition, MovementType, ItemType, UserRole
 │   │   │   │   ├── Exceptions/        # DomainException, ValidationException, NotFound, Forbidden
-│   │   │   │   ├── Repositories/      # Akses PDO prepared statement per entitas
-│   │   │   │   ├── Services/          # Service per modul — orkestrasi use case + activity log
+│   │   │   │   ├── Repositories/      # Akses PDO prepared statement per entitas (termasuk SessionRepository)
+│   │   │   │   ├── Services/          # Service per modul — orkestrasi use case + activity log (termasuk AuthService)
 │   │   │   │   ├── Support/           # ActivityLogger, FieldChangeNarrator, BooleanInput
 │   │   │   │   └── Validation/        # UserInput — normalisasi + validasi payload
 │   │   │   └── Http/                  # Transport API
-│   │   │       ├── Controllers/       # Controller tipis per modul (aset, pengguna, master data)
-│   │   │       ├── Middleware/        # AuthGuard, CsrfGuard
+│   │   │       ├── Controllers/       # Controller tipis per modul (aset, pengguna, master data, auth)
+│   │   │       ├── Middleware/        # AuthGuard (validasi Bearer token)
 │   │   │       └── Router/Request/Response/ExceptionHandler.php
 │   │   ├── routes/                    # api.php — registrasi rute /api/v1/*
 │   │   ├── database/
-│   │   │   ├── migrations/            # 001 core, 002 users & activity logs, 003 master data
+│   │   │   ├── migrations/            # 001 core … 008 sessions
 │   │   │   ├── seeders/               # 001 demo aset, 002 admin default, 003 master data
 │   │   │   └── migrate.php            # Runner migrasi + seeder
 │   │   └── tests/                     # run_tests.php, user_domain_check.php, master_*_check.php,
 │   │                                  # contract_snapshot.php
-│   └── web/                           # Frontend saja: shell halaman, view, aset statis
-│       ├── public/
-│       │   ├── assets/
-│       │   │   ├── css/style.css      # Custom UI theme
-│       │   │   └── js/                # app.js, users.js, master-*.js, assets-*.js,
-│       │   │                          # purchases.js, purchases-detail.js, stock.js
-│       │   └── index.php              # Web front controller
-│       ├── routes/                    # web.php — registrasi rute halaman
-│       ├── src/
-│       │   ├── Http/
-│       │   │   ├── Controllers/       # AuthController, PageController (tipis)
-│       │   │   └── Middleware/        # RequireAuth, RequireAdmin
-│       │   └── Support/               # View helper (render, escape, flash), LoginRedirect
-│       ├── tests/                     # page_snapshot.php, redirect_check.php + support/web_probe.php
-│       └── views/
-│           ├── layout/                # header.php (navbar + CDN), footer.php (modal & skrip)
-│           ├── auth/login.php
-│           ├── partials/              # Fragmen bersama halaman master data
-│           ├── assets/                # form.php (registrasi), detail.php (riwayat), label.php (QR cetak)
-│           ├── purchases/             # index.php, form.php, detail.php (penerimaan)
-│           ├── stock/                 # index.php (saldo + riwayat pergerakan)
-│           ├── transfers/             # index.php (mutasi aset)
-│           ├── maintenances/          # index.php, form.php (pemeliharaan)
-│           ├── disposals/             # index.php, form.php (penghapusan)
-│           ├── reports/               # index.php (ringkasan + ekspor), print.php (cetak)
-│           ├── activity-logs/         # index.php (audit trail)
-│           ├── master/                # Daftar + form kategori, satuan, barang, lokasi, karyawan, supplier
-│           ├── users/                 # index.php, form.php
-│           ├── errors/404.php
-│           └── dashboard.php          # Metric cards, inventory table, logs
+│   └── web/                           # SPA React (Vite)
+│       ├── index.html
+│       ├── package.json
+│       ├── vite.config.ts             # Proxy /api ke http://localhost:8091
+│       └── src/
+│           ├── main.tsx / app.tsx     # Entry SPA + router
+│           ├── pages/                 # Halaman per modul (kebab-case)
+│           ├── components/            # ui/, datatable/, form/, shell, badge, auth guard
+│           ├── hooks/                 # use-mobile, use-theme
+│           ├── layouts/               # app-layout (sidebar, breadcrumb, header)
+│           ├── lib/                   # api client, auth, navigation, format, date
+│           └── types/                 # Tipe respons API
 ├── .env.example
-├── composer.json                      # Root PSR-4 autoloading
+├── composer.json                      # PSR-4 backend + skrip test
+├── package.json                       # Workspace bun: dev, build, typecheck, api:test
 └── README.md
 ```
 
@@ -129,9 +112,10 @@ inventra/
    - Ekspor CSV (terbuka di Excel) untuk daftar aset, saldo stok, dan jejak aktivitas; laporan cetak siap PDF lewat halaman cetak peramban.
    - Audit trail menampilkan jejak setiap perubahan data — pelaku, aksi, subjek, narasi, waktu, dan alamat IP — dengan filter pencarian, jenis aksi, dan rentang tanggal. Hanya untuk administrator.
 11. **REST API Siap Pakai**:
-   - Endpoint JSON `/api/v1/assets`, `/api/v1/stats`, dan CRUD `/api/v1/{categories,units,items,locations,employees,suppliers}`.
+   - Endpoint JSON `/api/v1/assets`, `/api/v1/stats`, dan CRUD `/api/v1/{categories,units,items,locations,employees,suppliers}` dengan envelope `{data}` / `{error}`. Detail kontrak ada di `docs/api.md`.
 12. **Autentikasi & Peran Pengguna**:
-   - Login berbasis session dengan proteksi CSRF, pembatasan percobaan login gagal, dan cookie `httponly` + `SameSite=Lax`.
+   - Login menukar email dan kata sandi dengan Bearer token berumur terbatas (`SESSION_TTL_HOURS`, default 24 jam); tidak ada cookie sesi maupun CSRF.
+   - Pembatasan percobaan login gagal tetap berlaku: 5 percobaan gagal mengunci akun selama 15 menit.
    - Dua peran: **Administrator** (akses penuh termasuk kelola pengguna dan hapus aset) dan **Staf** (operasional aset sehari-hari).
    - Halaman Kelola Pengguna untuk administrator: daftar, tambah, ubah, reset kata sandi, aktif/nonaktifkan, dan hapus.
    - Aktivitas penting (login, kelola pengguna, mutasi aset) tercatat sebagai log naratif di tabel `activity_logs`.
@@ -140,38 +124,54 @@ inventra/
 
 ## 4. Halaman Aplikasi
 
-Seluruh halaman hanya merender shell; datanya diambil lewat AJAX ke `/api/v1/*`.
+SPA React mengambil seluruh data lewat API `/api/v1/*`. Rute halaman memakai React Router; halaman dalam layout selalu menampilkan breadcrumb.
 
 | Halaman | Rute | Akses |
 |---|---|---|
+| Masuk | `/login` | Publik |
 | Dashboard & daftar inventaris | `/` | Semua pengguna |
-| Registrasi aset (tambah / ubah) | `/assets/create`, `/assets/{id}/edit` | Semua pengguna |
-| Detail aset + riwayat mutasi | `/assets/{id}` | Semua pengguna |
-| Label QR siap cetak | `/assets/{id}/label` | Semua pengguna |
-| Pengadaan & penerimaan | `/purchases`, `/purchases/create`, `/purchases/{id}/edit`, `/purchases/{id}` | Semua pengguna (tulis: administrator) |
+| Registrasi aset | `/assets/new` | Semua pengguna |
+| Detail aset + riwayat mutasi | `/assets/:id` | Semua pengguna |
+| Ubah aset | `/assets/:id/edit` | Semua pengguna |
+| Label QR siap cetak | `/assets/:id/label` | Semua pengguna |
+| Pengadaan & penerimaan | `/purchases`, `/purchases/new`, `/purchases/:id/edit`, `/purchases/:id` | Semua pengguna (tulis: administrator) |
 | Stok barang habis pakai | `/stock` | Semua pengguna |
 | Penempatan aset | `/assignments` | Semua pengguna (tulis: administrator) |
 | Peminjaman aset | `/loans` | Semua pengguna |
-| Mutasi, pemeliharaan, penghapusan aset | `/transfers`, `/maintenances`, `/disposals` (+ `/create` untuk pemeliharaan dan penghapusan) | Semua pengguna (tulis: administrator) |
+| Mutasi, pemeliharaan, penghapusan | `/transfers`, `/maintenances`, `/disposals` (+ `/new` untuk pemeliharaan dan penghapusan) | Semua pengguna (tulis: administrator) |
 | Laporan inventaris & cetak | `/reports`, `/reports/print` | Semua pengguna |
 | Audit trail | `/activity-logs` | Administrator |
-| Master data | `/master/{categories,units,items,locations,employees,suppliers}` (+ `/create`, `/{id}/edit` untuk barang, karyawan, supplier) | Administrator |
-| Kelola pengguna | `/users`, `/users/create`, `/users/{id}/edit` | Administrator |
-| Masuk / keluar | `/login`, `/logout` | Publik |
+| Master data | `/master/{categories,units,items,locations,employees,suppliers}` (+ `/new`, `/:id/edit` untuk barang, karyawan, supplier) | Administrator |
+| Kelola pengguna | `/users`, `/users/new`, `/users/:id/edit` | Administrator |
+
+Alur login SPA: `POST /api/v1/auth/login` → simpan token di klien → setiap request mengirim `Authorization: Bearer <token>` → `GET /api/v1/auth/me` memulihkan sesi saat halaman dimuat → token kedaluwarsa/401 mengarahkan kembali ke `/login`.
 
 ---
 
 ## 5. Cara Menjalankan
 
-Tidak ada Docker dan tidak ada bundler. Semua service dijalankan lewat Composer script.
+Backend memakai Composer; frontend SPA memakai bun workspace dan Vite.
 
 ```bash
-# 1. Install dependency + buat .env + migrasi + seed demo data + akun admin default
+# 1. Install dependency backend + buat .env + migrasi + seed demo data
 composer setup
 
-# 2. Jalankan web & API
-composer serve          # http://localhost:8090
+# 2. Install dependency frontend
+bun install
+
+# 3. Jalankan API dan SPA (dua terminal)
+composer serve          # API di http://localhost:8091
+bun run dev             # Vite di http://localhost:5181, proxy /api ke 8091
 ```
+
+MySQL lokal bisa dinyalakan lewat Docker Compose yang disediakan:
+
+```bash
+docker compose up -d --wait   # MySQL 8 di port 3312, database inventra_db
+composer migrate -- --seed    # jalankan setelah container sehat
+```
+
+Port API pengembangan adalah `8091`. Vite mem-proxy `/api` ke `http://localhost:8091`, jadi SPA tetap memanggil path relatif `/api/v1/*`.
 
 ### Akun Admin Default
 
@@ -188,77 +188,52 @@ Perintah lain:
 ```bash
 composer migrate                 # migrasi saja
 composer migrate -- --seed       # migrasi + seed demo data
-composer test                    # unit core, domain check, kontrak API, render halaman, redirect
+composer test                    # seluruh test backend (unit, domain, kontrak API)
 composer test:record-contract    # rekam ulang golden kontrak API (hanya untuk perubahan yang disengaja)
-composer test:record-pages       # rekam ulang golden render halaman
+bun run typecheck                # cek tipe TypeScript frontend
+bun run api:test                 # self-check core backend (subset dari composer test)
 ```
 
-`composer test` membandingkan respons API dan hasil render halaman dengan berkas golden di
-`apps/api/tests/fixtures/` dan `apps/web/tests/fixtures/`. Kalau ada perbedaan, itu diperlakukan
-sebagai regresi sampai terbukti sebaliknya — jangan rekam ulang golden tanpa alasan yang jelas.
+`composer test` menjalankan seluruh skrip di `apps/api/tests/`, termasuk
+`contract_snapshot.php` yang membandingkan respons API dengan golden di
+`apps/api/tests/fixtures/contract-golden.json`. Perbedaan diperlakukan sebagai
+regresi sampai terbukti sebaliknya — jangan rekam ulang golden tanpa alasan yang jelas.
+Test backend memakai SQLite in-memory, jadi tidak butuh server MySQL yang berjalan.
 
-Syarat: MySQL lokal aktif (service `mysql` bawaan Yerd / MySQL server biasa) dan kredensial DB di `.env` sudah sesuai.
+### Test E2E (Cypress)
+
+Spec ada di `tests/e2e/**` dan memerlukan API + Vite + database seed yang aktif.
+
+```bash
+# Terminal 1
+composer serve
+
+# Terminal 2
+bun run dev
+
+# Terminal 3
+E2E_EMAIL=admin@kantor.id \
+E2E_PASSWORD='Inventra#2026' \
+E2E_BASE_URL=http://localhost:5181 \
+bun run e2e
+```
+
+Kredensial hanya dibaca dari environment. Kegagalan pertama menghentikan spec dan menulis blok
+`[E2E-FAILURE]` berisi judul test, URL, error, stack trace, dan `console.error` browser, plus
+screenshot di `cypress/screenshots/`. Artefak itu tidak masuk source control.
+
+Syarat menjalankan aplikasi: MySQL lokal aktif (service `mysql` bawaan Yerd / MySQL server biasa),
+kredensial DB di `.env` sudah sesuai, dan `SESSION_TTL_HOURS` boleh dibiarkan default 24.
 
 ---
 
-## 6. API Endpoints Reference
+## 6. API
 
-Seluruh endpoint di bawah ini memerlukan session login. Request tanpa session yang sah akan dijawab `401`, dan request yang mengubah data (`POST`/`PUT`/`DELETE`) wajib menyertakan header `X-CSRF-Token` atau akan dijawab `403`. Endpoint `DELETE /api/v1/assets/{id}` hanya tersedia untuk peran administrator.
+Base URL: `/api/v1`. Semua endpoint selain `POST /api/v1/auth/login` memerlukan header
+`Authorization: Bearer <token>`. Respons sukses memakai envelope `{data}` (daftar menambahkan
+`meta.count`), error memakai `{error:{code,message,fields?}}`, dan operasi hapus menjawab `204`
+tanpa body. Token diterbitkan oleh `POST /api/v1/auth/login` dan dihapus oleh
+`POST /api/v1/auth/logout`.
 
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/v1/stats` | Statistik jumlah aset, valuasi total, dan log mutasi terbaru |
-| `GET` | `/api/v1/assets` | Daftar aset dengan filter `search`, `category_id`, `status`, `location_id`, `item_id` |
-| `POST` | `/api/v1/assets` | Mendaftarkan aset baru (field `quantity` 1–50 untuk registrasi massal); `data` respons selalu berupa daftar aset |
-| `GET` | `/api/v1/assets/{id}` | Detail aset beserta `movements` (riwayat mutasi aset tersebut) |
-| `PUT` | `/api/v1/assets/{id}` | Memperbarui data aset tanpa melepas pemegang aktif |
-| `DELETE` | `/api/v1/assets/{id}` | Menghapus aset dari sistem (hanya administrator) |
-| `POST` | `/api/v1/assets/{id}/checkout` | Serah terima aset ke pegawai tertentu |
-| `POST` | `/api/v1/assets/{id}/checkin` | Pengembalian aset ke gudang |
-| `GET` | `/api/v1/purchases` | Daftar pembelian dengan filter `search` dan `status` |
-| `POST` | `/api/v1/purchases` | Membuat pembelian beserta baris detailnya (hanya administrator) |
-| `GET` | `/api/v1/purchases/{id}` | Detail pembelian beserta baris detail dan sisa pesanan |
-| `PUT` | `/api/v1/purchases/{id}` | Mengubah pembelian selama masih `draft` (hanya administrator) |
-| `POST` | `/api/v1/purchases/{id}/receive` | Menerima barang (boleh parsial) sehingga menambah stok atau mendaftarkan unit aset |
-| `POST` | `/api/v1/purchases/{id}/cancel` | Membatalkan pembelian `draft` beserta alasan |
-| `DELETE` | `/api/v1/purchases/{id}` | Menghapus pembelian `draft` (hanya administrator) |
-| `GET` | `/api/v1/stock` | Daftar saldo barang habis pakai, filter `search` dan `low_only` |
-| `GET` | `/api/v1/stock/movements` | Riwayat pergerakan stok, filter `item_id` dan `movement_type` |
-| `POST` | `/api/v1/stock/movements` | Mencatat stok masuk, keluar, atau koreksi beralasan |
-| `GET` | `/api/v1/assignments` | Daftar penempatan aset, filter `search`, `status`, `employee_id` |
-| `POST` | `/api/v1/assignments` | Mencatat penempatan aset kepada karyawan/lokasi (hanya administrator) |
-| `GET` | `/api/v1/assignments/{id}` | Detail satu penempatan |
-| `POST` | `/api/v1/assignments/{id}/return` | Mengembalikan aset dari penempatan beserta kondisi masuk |
-| `GET` | `/api/v1/loans` | Daftar peminjaman, filter `search`, `status`, `overdue` |
-| `POST` | `/api/v1/loans` | Mencatat peminjaman sementara beserta jatuh tempo |
-| `GET` | `/api/v1/loans/{id}` | Detail satu peminjaman, termasuk penanda terlambat |
-| `POST` | `/api/v1/loans/{id}/return` | Mengembalikan aset dari peminjaman beserta kondisi masuk |
-| `GET` | `/api/v1/transfers` | Daftar mutasi aset, filter `search`, `status`, `asset_id` |
-| `POST` | `/api/v1/transfers` | Mencatat mutasi aset (lokasi aktif baru berubah saat diselesaikan) |
-| `POST` | `/api/v1/transfers/{id}/complete` | Menyelesaikan mutasi sehingga aset berpindah lokasi |
-| `POST` | `/api/v1/transfers/{id}/cancel` | Membatalkan mutasi tanpa mengubah lokasi aset |
-| `GET` | `/api/v1/maintenances` | Daftar pemeliharaan, filter `search`, `status`, `asset_id` |
-| `POST` | `/api/v1/maintenances` | Mencatat pemeliharaan sehingga aset berstatus `maintenance` |
-| `POST` | `/api/v1/maintenances/{id}/complete` | Menutup pemeliharaan beserta hasil pekerjaan dan biaya |
-| `GET` | `/api/v1/disposals` | Daftar penghapusan aset |
-| `POST` | `/api/v1/disposals` | Menghapus aset secara final beserta alasan dan dokumen pendukung |
-| `GET` | `/api/v1/reports/summary` | Ringkasan agregat inventaris untuk dashboard laporan |
-| `GET` | `/api/v1/reports/{assets,stock,activity}.csv` | Unduhan CSV untuk Excel |
-| `GET` | `/api/v1/activity-logs` | Jejak aktivitas, filter `search`, `action`, `subject_type`, `date_from`, `date_to` |
-| `GET` | `/api/v1/activity-logs/actions` | Daftar jenis aksi yang pernah tercatat (untuk filter) |
-| `GET` | `/api/v1/categories` | Daftar kategori aset (filter `search`) |
-| `GET` | `/api/v1/locations` | Daftar lokasi ruangan kantor (filter `search`) |
-| `GET` | `/api/v1/units` | Daftar satuan (filter `search`) |
-| `GET` | `/api/v1/items` | Daftar jenis barang beserta kategori dan satuan (filter `search`) |
-| `GET` | `/api/v1/employees` | Daftar karyawan (filter `search`) |
-| `GET` | `/api/v1/suppliers` | Daftar supplier (filter `search`) |
-
-Seluruh entitas master data di atas mengikuti pola yang sama, dengan `{entity}` salah satu dari `categories`, `units`, `items`, `locations`, `employees`, atau `suppliers`:
-
-| Method | Endpoint | Deskripsi |
-|---|---|---|
-| `GET` | `/api/v1/{entity}` | Daftar baris, mendukung `?search=` |
-| `POST` | `/api/v1/{entity}` | Menambah baris baru (hanya administrator) |
-| `GET` | `/api/v1/{entity}/{id}` | Detail satu baris |
-| `PUT` | `/api/v1/{entity}/{id}` | Memperbarui baris (hanya administrator) |
-| `DELETE` | `/api/v1/{entity}/{id}` | Menghapus baris; ditolak `422` bila masih dipakai (hanya administrator) |
+Kontrak lengkap — daftar endpoint per modul, payload utama, field respons, kode error, dan
+contoh login — ada di [`docs/api.md`](docs/api.md).
