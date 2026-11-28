@@ -20,14 +20,4 @@ enum AssetCondition: string
             self::Damaged => 'Rusak',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::New => 'bg-info-subtle text-info',
-            self::Good => 'bg-success-subtle text-success',
-            self::Fair => 'bg-warning-subtle text-warning',
-            self::Damaged => 'bg-danger-subtle text-danger',
-        };
-    }
 }

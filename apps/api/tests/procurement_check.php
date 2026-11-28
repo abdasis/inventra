@@ -403,7 +403,6 @@ $check('9. Pembatalan draf menyimpan alasan dan menutup jalur penerimaan', stati
 
     $presented = $service->detail($id)['data'];
     assert($presented['status_label'] === 'Dibatalkan');
-    assert($presented['status_badge'] === 'bg-danger-subtle text-danger border border-danger-subtle');
 
     assert($rejection(fn () => $service->receive($id, ['details' => [['id' => (int)$purchases->details($id)[0]['id'], 'quantity_received' => 1]]], 'Admin GA')) === 'Pembelian yang dibatalkan tidak dapat diterima.');
     assert($rejection(fn () => $service->delete($id)) === 'Pembelian yang sudah diproses tidak dapat dihapus.');

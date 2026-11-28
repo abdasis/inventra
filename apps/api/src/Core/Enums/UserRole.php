@@ -17,14 +17,6 @@ enum UserRole: string
         };
     }
 
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::Admin => 'bg-danger-subtle text-danger border border-danger-subtle',
-            self::Staff => 'bg-secondary-subtle text-secondary border border-secondary-subtle',
-        };
-    }
-
     public function isAdmin(): bool
     {
         return $this === self::Admin;

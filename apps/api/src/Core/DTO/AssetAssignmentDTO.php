@@ -9,8 +9,8 @@ use Inventra\Core\Enums\CustodyStatus;
 
 /**
  * Satu baris penempatan aset siap tampil. Nama aset, karyawan, dan lokasi diisi
- * dari join daftar supaya frontend tidak perlu meresolusinya sendiri; label dan
- * badge kondisi serta status dihitung di sini.
+ * dari join daftar supaya frontend tidak perlu meresolusinya sendiri; label
+ * kondisi serta status dihitung di sini.
  */
 final readonly class AssetAssignmentDTO
 {
@@ -82,7 +82,6 @@ final readonly class AssetAssignmentDTO
             'received_by_name' => $this->receivedByName,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
-            'status_badge' => $this->status->badgeClass(),
             'notes' => $this->notes,
         ];
     }

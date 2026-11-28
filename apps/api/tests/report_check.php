@@ -452,7 +452,7 @@ $check('15. Jejak audit menolak pembaca tanpa peran administrator', static funct
     $controller = new ActivityLogController($reports);
     $request = new Request('GET', '/activity-logs');
 
-    // Dijalankan dari CLI tanpa sesi, jadi Auth::isAdmin() bernilai false.
+    // Dijalankan dari CLI tanpa user terautentikasi, jadi Auth::isAdmin() false.
     $rejection = static function (callable $call): string {
         try {
             $call();

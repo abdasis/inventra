@@ -54,7 +54,7 @@ final class StockController
     public function store(Request $request): void
     {
         $result = $this->service->recordMovement($request->json(), $this->actorName());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     /**

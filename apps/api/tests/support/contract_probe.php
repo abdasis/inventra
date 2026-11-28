@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../../../vendor/autoload.php';
 
-use Inventra\Core\Auth\Csrf;
 use Inventra\Core\Database\Connection;
 
 // Warning dan notice diarahkan ke stderr supaya stdout tetap JSON murni.
@@ -47,9 +46,21 @@ $sqlite->exec("
 ");
 $hash = password_hash('Inventra#2026', PASSWORD_DEFAULT);
 $sqlite->exec("
-    INSERT INTO users (id, name, email, password_hash, role, is_active)
-    VALUES (1, 'Admin GA', 'admin@kantor.id', '$hash', 'admin', 1),
-           (2, 'Staf GA', 'staf@kantor.id', '$hash', 'staff', 1)
+    INSERT INTO users (id, name, email, password_hash, role, is_active, failed_login_attempts, locked_until)
+    VALUES (1, 'Admin GA', 'admin@kantor.id', '$hash', 'admin', 1, 0, NULL),
+           (2, 'Staf GA', 'staf@kantor.id', '$hash', 'staff', 1, 0, NULL),
+           (3, 'Akun Nonaktif', 'nonaktif@kantor.id', '$hash', 'staff', 0, 0, NULL),
+           (4, 'Akun Terkunci', 'terkunci@kantor.id', '$hash', 'staff', 1, 5, '2999-01-01 00:00:00')
+");
+
+// Sesi token tetap untuk aktor 1 dan 2; token Bearer dipakai sebagai pengganti
+// sesi PHP, jadi skenario cukup memilih aktor dan probe memasang headernya.
+$adminToken = str_repeat('a', 64);
+$staffToken = str_repeat('b', 64);
+$sqlite->exec("
+    INSERT INTO sessions (token, user_id, expires_at, created_at)
+    VALUES ('$adminToken', 1, '2999-01-01 00:00:00', '2026-01-01 00:00:00'),
+           ('$staffToken', 2, '2999-01-01 00:00:00', '2026-01-01 00:00:00')
 ");
 
 // Master data: satuan, barang, karyawan, dan supplier tetap supaya kontrak
@@ -157,20 +168,12 @@ parse_str((string)(parse_url($uri, PHP_URL_QUERY) ?? ''), $_GET);
 
 $_POST = is_array($scenario['payload'] ?? null) ? $scenario['payload'] : [];
 
-// Sesi disiapkan sebelum front controller dipanggil: Auth::start() idempoten
-// selama status sesi sudah aktif, jadi $_SESSION di bawah bertahan.
-session_start();
-$_SESSION = [];
+// Token Bearer menggantikan sesi PHP. Skenario tanpa actor sengaja tidak
+// memasang header supaya jalur 401 tetap teruji.
+$_SERVER['HTTP_AUTHORIZATION'] = '';
 if (!empty($scenario['actor'])) {
-    $_SESSION['user_id'] = (int)$scenario['actor'];
-}
-
-$_SERVER['HTTP_X_CSRF_TOKEN'] = '';
-if ($method !== 'GET') {
-    // Token asli bila skenario mengharapkan jalur CSRF lolos, token salah bila tidak.
-    $_SERVER['HTTP_X_CSRF_TOKEN'] = !empty($scenario['csrf'])
-        ? Csrf::token()
-        : 'token-tidak-valid';
+    $token = (int)$scenario['actor'] === 1 ? $adminToken : $staffToken;
+    $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer ' . $token;
 }
 
 register_shutdown_function(static function (): void {

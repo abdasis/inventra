@@ -122,6 +122,15 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Sesi token Bearer. CHAR(64) di MySQL menjadi TEXT; PRIMARY KEY cukup karena
+-- token selalu unik dan tidak ada foreign key di SQLite.
+CREATE TABLE IF NOT EXISTS sessions (
+    token TEXT NOT NULL PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    expires_at TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS activity_logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,

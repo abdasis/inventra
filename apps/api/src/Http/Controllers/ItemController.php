@@ -45,7 +45,7 @@ final class ItemController
         }
 
         // Daftar dan detail memakai DTO yang sama supaya key presentasi
-        // (item_type_label, item_type_badge) tidak perlu disusun ulang di frontend.
+        // (mis. item_type_label) tidak perlu disusun ulang di frontend.
         Response::success(ItemDTO::fromArray($item)->toArray());
     }
 
@@ -54,7 +54,7 @@ final class ItemController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function update(Request $request): void
@@ -62,15 +62,15 @@ final class ItemController
         $this->requireAdmin();
 
         $result = $this->service->update($this->itemId($request), $request->json());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function destroy(Request $request): void
     {
         $this->requireAdmin();
 
-        $result = $this->service->delete($this->itemId($request));
-        Response::message($result['message']);
+        $this->service->delete($this->itemId($request));
+        Response::noContent();
     }
 
     private function requireAdmin(): void

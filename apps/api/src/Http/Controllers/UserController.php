@@ -40,7 +40,7 @@ final class UserController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function update(Request $request): void
@@ -48,15 +48,15 @@ final class UserController
         $this->requireAdmin();
 
         $result = $this->service->update($this->userId($request), $request->json(), $this->actorId());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function destroy(Request $request): void
     {
         $this->requireAdmin();
 
-        $result = $this->service->delete($this->userId($request), $this->actorId());
-        Response::message($result['message']);
+        $this->service->delete($this->userId($request), $this->actorId());
+        Response::noContent();
     }
 
     public function toggleActive(Request $request): void
@@ -64,7 +64,7 @@ final class UserController
         $this->requireAdmin();
 
         $result = $this->service->toggleActive($this->userId($request), $this->actorId());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     private function requireAdmin(): void

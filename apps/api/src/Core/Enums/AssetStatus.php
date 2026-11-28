@@ -22,15 +22,4 @@ enum AssetStatus: string
             self::OnLoan => 'Sedang Dipinjam',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::Available => 'bg-success-subtle text-success border border-success-subtle',
-            self::InUse => 'bg-primary-subtle text-primary border border-primary-subtle',
-            self::Maintenance => 'bg-warning-subtle text-warning border border-warning-subtle',
-            self::Disposed => 'bg-secondary-subtle text-secondary border border-secondary-subtle',
-            self::OnLoan => 'bg-info-subtle text-info border border-info-subtle',
-        };
-    }
 }

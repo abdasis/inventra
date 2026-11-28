@@ -20,14 +20,4 @@ enum AcquisitionSource: string
             self::Other => 'Lainnya',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::Purchase => 'bg-primary-subtle text-primary border border-primary-subtle',
-            self::Grant => 'bg-info-subtle text-info border border-info-subtle',
-            self::Transfer => 'bg-warning-subtle text-warning border border-warning-subtle',
-            self::Other => 'bg-secondary-subtle text-secondary border border-secondary-subtle',
-        };
-    }
 }

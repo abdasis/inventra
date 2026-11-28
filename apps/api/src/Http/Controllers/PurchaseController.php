@@ -53,7 +53,7 @@ final class PurchaseController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json(), $this->actorName());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function update(Request $request): void
@@ -61,7 +61,7 @@ final class PurchaseController
         $this->requireAdmin();
 
         $result = $this->service->update($this->purchaseId($request), $request->json());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function receive(Request $request): void
@@ -74,23 +74,23 @@ final class PurchaseController
             $this->actorName()
         );
 
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function cancel(Request $request): void
     {
         $this->requireAdmin();
 
-        $result = $this->service->cancel($this->purchaseId($request), $request->json());
-        Response::message($result['message']);
+        $this->service->cancel($this->purchaseId($request), $request->json());
+        Response::success();
     }
 
     public function destroy(Request $request): void
     {
         $this->requireAdmin();
 
-        $result = $this->service->delete($this->purchaseId($request));
-        Response::message($result['message']);
+        $this->service->delete($this->purchaseId($request));
+        Response::noContent();
     }
 
     private function requireAdmin(): void

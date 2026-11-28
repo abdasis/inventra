@@ -2,7 +2,6 @@
     "assets.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -18,10 +17,8 @@
                     "purchase_cost_formatted": "Rp 1.500.000",
                     "status": "disposed",
                     "status_label": "Dihapus/Afkir",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "condition_level": "damaged",
                     "condition_label": "Rusak",
-                    "condition_badge": "bg-danger-subtle text-danger",
                     "assigned_to": null,
                     "notes": "Aset yang sudah dihapus",
                     "item_id": null,
@@ -47,10 +44,8 @@
                     "purchase_cost_formatted": "Rp 3.000.000",
                     "status": "maintenance",
                     "status_label": "Perbaikan",
-                    "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                     "condition_level": "damaged",
                     "condition_label": "Rusak",
-                    "condition_badge": "bg-danger-subtle text-danger",
                     "assigned_to": null,
                     "notes": "Aset dalam perbaikan",
                     "item_id": null,
@@ -76,10 +71,8 @@
                     "purchase_cost_formatted": "Rp 7.000.000",
                     "status": "on_loan",
                     "status_label": "Sedang Dipinjam",
-                    "status_badge": "bg-info-subtle text-info border border-info-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": "Ahmad Farhan",
                     "notes": "Aset yang sedang dipinjam",
                     "item_id": null,
@@ -105,10 +98,8 @@
                     "purchase_cost_formatted": "Rp 5.000.000",
                     "status": "in_use",
                     "status_label": "Dipakai",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": "Ahmad Farhan",
                     "notes": "Aset dengan penempatan aktif",
                     "item_id": null,
@@ -134,10 +125,8 @@
                     "purchase_cost_formatted": "Rp 2.500.000",
                     "status": "in_use",
                     "status_label": "Dipakai",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "condition_level": "fair",
                     "condition_label": "Cukup (Ada Aus)",
-                    "condition_badge": "bg-warning-subtle text-warning",
                     "assigned_to": "Budi",
                     "notes": null,
                     "item_id": null,
@@ -163,10 +152,8 @@
                     "purchase_cost_formatted": "Rp 15.000.000",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": "Aset contoh",
                     "item_id": null,
@@ -179,7 +166,9 @@
                     "document_path": null
                 }
             ],
-            "count": 6
+            "meta": {
+                "count": 6
+            }
         },
         "logs": [
             {
@@ -201,7 +190,6 @@
     "assets.index.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -217,10 +205,8 @@
                     "purchase_cost_formatted": "Rp 15.000.000",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": "Aset contoh",
                     "item_id": null,
@@ -233,7 +219,9 @@
                     "document_path": null
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -255,7 +243,6 @@
     "assets.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_code": "AST-FIX-001",
@@ -270,10 +257,8 @@
                 "purchase_cost_formatted": "Rp 15.000.000",
                 "status": "available",
                 "status_label": "Tersedia",
-                "status_badge": "bg-success-subtle text-success border border-success-subtle",
                 "condition_level": "good",
                 "condition_label": "Baik (Normal)",
-                "condition_badge": "bg-success-subtle text-success",
                 "assigned_to": null,
                 "notes": "Aset contoh",
                 "item_id": null,
@@ -307,8 +292,10 @@
     "assets.show.missing": {
         "status": 404,
         "body": {
-            "success": false,
-            "message": "Aset tidak ditemukan"
+            "error": {
+                "code": "not_found",
+                "message": "Aset tidak ditemukan"
+            }
         },
         "logs": [
             {
@@ -330,8 +317,6 @@
     "assets.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Aset berhasil didaftarkan",
             "data": [
                 {
                     "id": "<berubah>",
@@ -347,10 +332,8 @@
                     "purchase_cost_formatted": "Rp 9.000.000",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "new",
                     "condition_label": "Sangat Baik (Baru)",
-                    "condition_badge": "bg-info-subtle text-info",
                     "assigned_to": null,
                     "notes": null,
                     "item_id": null,
@@ -391,12 +374,14 @@
     "assets.store.invalid": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Nama aset wajib diisi.",
-            "errors": {
-                "name": "Nama aset wajib diisi.",
-                "category_id": "Kategori wajib diisi.",
-                "location_id": "Lokasi wajib diisi."
+            "error": {
+                "code": "validation_error",
+                "message": "Nama aset wajib diisi.",
+                "fields": {
+                    "name": "Nama aset wajib diisi.",
+                    "category_id": "Kategori wajib diisi.",
+                    "location_id": "Lokasi wajib diisi."
+                }
             }
         },
         "logs": [
@@ -419,8 +404,6 @@
     "assets.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data aset berhasil diperbarui",
             "data": {
                 "id": "<berubah>",
                 "asset_code": "AST-FIX-001",
@@ -435,10 +418,8 @@
                 "purchase_cost_formatted": "Rp 0",
                 "status": "maintenance",
                 "status_label": "Perbaikan",
-                "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "condition_level": "good",
                 "condition_label": "Baik (Normal)",
-                "condition_badge": "bg-success-subtle text-success",
                 "assigned_to": null,
                 "notes": null,
                 "item_id": null,
@@ -478,8 +459,10 @@
     "assets.destroy.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk menghapus aset."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk menghapus aset."
+            }
         },
         "logs": [
             {
@@ -501,8 +484,10 @@
     "assets.destroy.missing.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk menghapus aset."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk menghapus aset."
+            }
         },
         "logs": [
             {
@@ -522,11 +507,8 @@
         ]
     },
     "assets.destroy.admin": {
-        "status": 200,
-        "body": {
-            "success": true,
-            "message": "Aset berhasil dihapus"
-        },
+        "status": 204,
+        "body": "",
         "logs": [
             {
                 "action": "create",
@@ -554,8 +536,6 @@
     "assets.checkout": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Serah terima / checkout aset berhasil",
             "data": {
                 "id": "<berubah>",
                 "asset_code": "AST-FIX-001",
@@ -609,8 +589,10 @@
     "assets.checkout.invalid": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Nama penerima dan lokasi target wajib diisi"
+            "error": {
+                "code": "validation_error",
+                "message": "Nama penerima dan lokasi target wajib diisi"
+            }
         },
         "logs": [
             {
@@ -632,8 +614,6 @@
     "assets.checkin": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pengembalian / checkin aset berhasil",
             "data": {
                 "id": "<berubah>",
                 "asset_code": "AST-FIX-002",
@@ -687,7 +667,6 @@
     "assets.stats": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "stats": {
                     "total_assets": 6,
@@ -737,7 +716,6 @@
     "assets.categories": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -748,7 +726,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -770,7 +750,6 @@
     "assets.locations": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -789,7 +768,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 2
+            "meta": {
+                "count": 2
+            }
         },
         "logs": [
             {
@@ -811,7 +792,6 @@
     "users.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -823,7 +803,32 @@
                     "created_at": "<berubah>",
                     "updated_at": "<berubah>",
                     "role_label": "Administrator",
-                    "role_badge_class": "bg-danger-subtle text-danger border border-danger-subtle",
+                    "status_label": "Aktif",
+                    "last_login_formatted": "<berubah>"
+                },
+                {
+                    "id": "<berubah>",
+                    "name": "Akun Nonaktif",
+                    "email": "nonaktif@kantor.id",
+                    "role": "staff",
+                    "is_active": false,
+                    "last_login_at": "<berubah>",
+                    "created_at": "<berubah>",
+                    "updated_at": "<berubah>",
+                    "role_label": "Staf",
+                    "status_label": "Nonaktif",
+                    "last_login_formatted": "<berubah>"
+                },
+                {
+                    "id": "<berubah>",
+                    "name": "Akun Terkunci",
+                    "email": "terkunci@kantor.id",
+                    "role": "staff",
+                    "is_active": true,
+                    "last_login_at": "<berubah>",
+                    "created_at": "<berubah>",
+                    "updated_at": "<berubah>",
+                    "role_label": "Staf",
                     "status_label": "Aktif",
                     "last_login_formatted": "<berubah>"
                 },
@@ -837,12 +842,13 @@
                     "created_at": "<berubah>",
                     "updated_at": "<berubah>",
                     "role_label": "Staf",
-                    "role_badge_class": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "status_label": "Aktif",
                     "last_login_formatted": "<berubah>"
                 }
             ],
-            "count": 2
+            "meta": {
+                "count": 4
+            }
         },
         "logs": [
             {
@@ -864,8 +870,10 @@
     "users.index.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola pengguna."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola pengguna."
+            }
         },
         "logs": [
             {
@@ -887,8 +895,6 @@
     "users.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Pengguna baru berhasil ditambahkan.",
             "data": {
                 "id": "<berubah>",
                 "name": "Rina Operator",
@@ -899,7 +905,6 @@
                 "created_at": "<berubah>",
                 "updated_at": "<berubah>",
                 "role_label": "Staf",
-                "role_badge_class": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "status_label": "Aktif",
                 "last_login_formatted": "<berubah>"
             }
@@ -931,13 +936,15 @@
     "users.store.invalid": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Nama pengguna wajib diisi.",
-            "errors": {
-                "name": "Nama pengguna wajib diisi.",
-                "email": "Format email tidak valid.",
-                "role": "Peran pengguna tidak valid.",
-                "password": "Kata sandi minimal 8 karakter."
+            "error": {
+                "code": "validation_error",
+                "message": "Nama pengguna wajib diisi.",
+                "fields": {
+                    "name": "Nama pengguna wajib diisi.",
+                    "email": "Format email tidak valid.",
+                    "role": "Peran pengguna tidak valid.",
+                    "password": "Kata sandi minimal 8 karakter."
+                }
             }
         },
         "logs": [
@@ -960,8 +967,6 @@
     "users.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data pengguna berhasil diperbarui.",
             "data": {
                 "id": "<berubah>",
                 "name": "Staf GA Utama",
@@ -972,7 +977,6 @@
                 "created_at": "<berubah>",
                 "updated_at": "<berubah>",
                 "role_label": "Staf",
-                "role_badge_class": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "status_label": "Aktif",
                 "last_login_formatted": "<berubah>"
             }
@@ -1004,8 +1008,10 @@
     "users.update.self-deactivate": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Anda tidak dapat menonaktifkan akun Anda sendiri."
+            "error": {
+                "code": "validation_error",
+                "message": "Anda tidak dapat menonaktifkan akun Anda sendiri."
+            }
         },
         "logs": [
             {
@@ -1027,8 +1033,6 @@
     "users.toggle-active": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pengguna berhasil dinonaktifkan.",
             "data": {
                 "id": "<berubah>",
                 "name": "Staf GA",
@@ -1039,7 +1043,6 @@
                 "created_at": "<berubah>",
                 "updated_at": "<berubah>",
                 "role_label": "Staf",
-                "role_badge_class": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "status_label": "Nonaktif",
                 "last_login_formatted": "<berubah>"
             }
@@ -1069,11 +1072,8 @@
         ]
     },
     "users.destroy": {
-        "status": 200,
-        "body": {
-            "success": true,
-            "message": "Pengguna berhasil dihapus."
-        },
+        "status": 204,
+        "body": "",
         "logs": [
             {
                 "action": "create",
@@ -1101,8 +1101,6 @@
     "assets.store.with-item": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Aset berhasil didaftarkan",
             "data": [
                 {
                     "id": "<berubah>",
@@ -1118,10 +1116,8 @@
                     "purchase_cost_formatted": "Rp 12.000.000",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": null,
                     "item_id": 1,
@@ -1162,8 +1158,6 @@
     "assets.store.bulk": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "3 aset berhasil didaftarkan",
             "data": [
                 {
                     "id": "<berubah>",
@@ -1179,10 +1173,8 @@
                     "purchase_cost_formatted": "Rp 0",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": null,
                     "item_id": null,
@@ -1208,10 +1200,8 @@
                     "purchase_cost_formatted": "Rp 0",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": null,
                     "item_id": null,
@@ -1237,10 +1227,8 @@
                     "purchase_cost_formatted": "Rp 0",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": null,
                     "item_id": null,
@@ -1281,10 +1269,12 @@
     "assets.store.duplicate-code": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kode aset sudah dipakai.",
-            "errors": {
-                "asset_code": "Kode aset sudah dipakai."
+            "error": {
+                "code": "validation_error",
+                "message": "Kode aset sudah dipakai.",
+                "fields": {
+                    "asset_code": "Kode aset sudah dipakai."
+                }
             }
         },
         "logs": [
@@ -1307,10 +1297,12 @@
     "assets.store.unknown-item": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Barang tidak ditemukan.",
-            "errors": {
-                "item_id": "Barang tidak ditemukan."
+            "error": {
+                "code": "validation_error",
+                "message": "Barang tidak ditemukan.",
+                "fields": {
+                    "item_id": "Barang tidak ditemukan."
+                }
             }
         },
         "logs": [
@@ -1333,10 +1325,12 @@
     "assets.store.invalid-quantity": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Jumlah unit harus antara 1 dan 50.",
-            "errors": {
-                "quantity": "Jumlah unit harus antara 1 dan 50."
+            "error": {
+                "code": "validation_error",
+                "message": "Jumlah unit harus antara 1 dan 50.",
+                "fields": {
+                    "quantity": "Jumlah unit harus antara 1 dan 50."
+                }
             }
         },
         "logs": [
@@ -1359,10 +1353,12 @@
     "assets.store.warranty-before-purchase": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Masa garansi tidak boleh lebih awal dari tanggal perolehan.",
-            "errors": {
-                "warranty_expiry": "Masa garansi tidak boleh lebih awal dari tanggal perolehan."
+            "error": {
+                "code": "validation_error",
+                "message": "Masa garansi tidak boleh lebih awal dari tanggal perolehan.",
+                "fields": {
+                    "warranty_expiry": "Masa garansi tidak boleh lebih awal dari tanggal perolehan."
+                }
             }
         },
         "logs": [
@@ -1385,10 +1381,12 @@
     "assets.store.invalid-date": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Tanggal perolehan tidak valid.",
-            "errors": {
-                "purchase_date": "Tanggal perolehan tidak valid."
+            "error": {
+                "code": "validation_error",
+                "message": "Tanggal perolehan tidak valid.",
+                "fields": {
+                    "purchase_date": "Tanggal perolehan tidak valid."
+                }
             }
         },
         "logs": [
@@ -1411,9 +1409,10 @@
     "assets.index.by-item": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [],
-            "count": 0
+            "meta": {
+                "count": 0
+            }
         },
         "logs": [
             {
@@ -1435,7 +1434,6 @@
     "assets.show.with-history": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_code": "AST-FIX-002",
@@ -1450,10 +1448,8 @@
                 "purchase_cost_formatted": "Rp 2.500.000",
                 "status": "in_use",
                 "status_label": "Dipakai",
-                "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "condition_level": "fair",
                 "condition_label": "Cukup (Ada Aus)",
-                "condition_badge": "bg-warning-subtle text-warning",
                 "assigned_to": "Budi",
                 "notes": null,
                 "item_id": null,
@@ -1502,8 +1498,6 @@
     "assets.update.keeps-holder": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data aset berhasil diperbarui",
             "data": {
                 "id": "<berubah>",
                 "asset_code": "AST-FIX-002",
@@ -1518,10 +1512,8 @@
                 "purchase_cost_formatted": "Rp 0",
                 "status": "available",
                 "status_label": "Tersedia",
-                "status_badge": "bg-success-subtle text-success border border-success-subtle",
                 "condition_level": "damaged",
                 "condition_label": "Rusak",
-                "condition_badge": "bg-danger-subtle text-danger",
                 "assigned_to": "Budi",
                 "notes": null,
                 "item_id": null,
@@ -1561,8 +1553,6 @@
     "assets.store.staff": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Aset berhasil didaftarkan",
             "data": [
                 {
                     "id": "<berubah>",
@@ -1578,10 +1568,8 @@
                     "purchase_cost_formatted": "Rp 0",
                     "status": "available",
                     "status_label": "Tersedia",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "condition_level": "good",
                     "condition_label": "Baik (Normal)",
-                    "condition_badge": "bg-success-subtle text-success",
                     "assigned_to": null,
                     "notes": null,
                     "item_id": null,
@@ -1622,7 +1610,6 @@
     "master.units.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -1639,7 +1626,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 2
+            "meta": {
+                "count": 2
+            }
         },
         "logs": [
             {
@@ -1661,7 +1650,6 @@
     "master.units.index.search": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -1671,7 +1659,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -1693,8 +1683,6 @@
     "master.units.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Satuan berhasil ditambahkan",
             "data": {
                 "id": "<berubah>",
                 "code": "BOX",
@@ -1730,10 +1718,12 @@
     "master.units.store.duplicate": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kode satuan sudah dipakai.",
-            "errors": {
-                "code": "Kode satuan sudah dipakai."
+            "error": {
+                "code": "validation_error",
+                "message": "Kode satuan sudah dipakai.",
+                "fields": {
+                    "code": "Kode satuan sudah dipakai."
+                }
             }
         },
         "logs": [
@@ -1756,8 +1746,10 @@
     "master.units.store.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola data master."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola data master."
+            }
         },
         "logs": [
             {
@@ -1779,8 +1771,6 @@
     "master.units.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data satuan berhasil diperbarui",
             "data": {
                 "id": "<berubah>",
                 "code": "RIM",
@@ -1816,8 +1806,10 @@
     "master.units.destroy.in-use": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Satuan tidak dapat dihapus karena masih dipakai oleh 1 barang."
+            "error": {
+                "code": "validation_error",
+                "message": "Satuan tidak dapat dihapus karena masih dipakai oleh 1 barang."
+            }
         },
         "logs": [
             {
@@ -1839,8 +1831,10 @@
     "master.units.destroy": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Satuan tidak dapat dihapus karena masih dipakai oleh 1 barang."
+            "error": {
+                "code": "validation_error",
+                "message": "Satuan tidak dapat dihapus karena masih dipakai oleh 1 barang."
+            }
         },
         "logs": [
             {
@@ -1862,8 +1856,10 @@
     "master.units.show.missing": {
         "status": 404,
         "body": {
-            "success": false,
-            "message": "Satuan tidak ditemukan."
+            "error": {
+                "code": "not_found",
+                "message": "Satuan tidak ditemukan."
+            }
         },
         "logs": [
             {
@@ -1885,7 +1881,6 @@
     "master.items.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -1900,7 +1895,6 @@
                     "unit_name": "Rim",
                     "item_type": "consumable",
                     "item_type_label": "Barang Habis Pakai",
-                    "item_type_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                     "minimum_stock": 10,
                     "description": "Stok ATK"
                 },
@@ -1917,12 +1911,13 @@
                     "unit_name": "Pcs",
                     "item_type": "asset",
                     "item_type_label": "Aset",
-                    "item_type_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "minimum_stock": 0,
                     "description": "Laptop operasional"
                 }
             ],
-            "count": 2
+            "meta": {
+                "count": 2
+            }
         },
         "logs": [
             {
@@ -1944,7 +1939,6 @@
     "master.items.index.search": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -1959,12 +1953,13 @@
                     "unit_name": "Pcs",
                     "item_type": "asset",
                     "item_type_label": "Aset",
-                    "item_type_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "minimum_stock": 0,
                     "description": "Laptop operasional"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -1986,7 +1981,6 @@
     "master.items.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "code": "ITM-IT-001",
@@ -2000,7 +1994,6 @@
                 "unit_name": "Pcs",
                 "item_type": "asset",
                 "item_type_label": "Aset",
-                "item_type_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "minimum_stock": 0,
                 "description": "Laptop operasional"
             }
@@ -2025,8 +2018,6 @@
     "master.items.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Barang berhasil didaftarkan",
             "data": {
                 "id": "<berubah>",
                 "code": "ITM-IT-002",
@@ -2040,7 +2031,6 @@
                 "unit_name": "Pcs",
                 "item_type": "asset",
                 "item_type_label": "Aset",
-                "item_type_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "minimum_stock": 0,
                 "description": null
             }
@@ -2072,8 +2062,6 @@
     "master.items.store.consumable": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Barang berhasil didaftarkan",
             "data": {
                 "id": "<berubah>",
                 "code": "ITM-ATK-002",
@@ -2087,7 +2075,6 @@
                 "unit_name": "Pcs",
                 "item_type": "consumable",
                 "item_type_label": "Barang Habis Pakai",
-                "item_type_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "minimum_stock": 5,
                 "description": null
             }
@@ -2119,11 +2106,13 @@
     "master.items.store.unknown-category": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kategori tidak ditemukan.",
-            "errors": {
-                "category_id": "Kategori tidak ditemukan.",
-                "item_type": "Jenis barang tidak valid."
+            "error": {
+                "code": "validation_error",
+                "message": "Kategori tidak ditemukan.",
+                "fields": {
+                    "category_id": "Kategori tidak ditemukan.",
+                    "item_type": "Jenis barang tidak valid."
+                }
             }
         },
         "logs": [
@@ -2146,10 +2135,12 @@
     "master.items.store.invalid-type": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Jenis barang tidak valid.",
-            "errors": {
-                "item_type": "Jenis barang tidak valid."
+            "error": {
+                "code": "validation_error",
+                "message": "Jenis barang tidak valid.",
+                "fields": {
+                    "item_type": "Jenis barang tidak valid."
+                }
             }
         },
         "logs": [
@@ -2172,11 +2163,13 @@
     "master.items.store.negative-stock": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Jenis barang tidak valid.",
-            "errors": {
-                "item_type": "Jenis barang tidak valid.",
-                "minimum_stock": "Stok minimum tidak boleh negatif."
+            "error": {
+                "code": "validation_error",
+                "message": "Jenis barang tidak valid.",
+                "fields": {
+                    "item_type": "Jenis barang tidak valid.",
+                    "minimum_stock": "Stok minimum tidak boleh negatif."
+                }
             }
         },
         "logs": [
@@ -2199,8 +2192,6 @@
     "master.items.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data barang berhasil diperbarui",
             "data": {
                 "id": "<berubah>",
                 "code": "ITM-IT-001",
@@ -2214,7 +2205,6 @@
                 "unit_name": "Pcs",
                 "item_type": "asset",
                 "item_type_label": "Aset",
-                "item_type_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "minimum_stock": 0,
                 "description": null
             }
@@ -2244,11 +2234,8 @@
         ]
     },
     "master.items.destroy": {
-        "status": 200,
-        "body": {
-            "success": true,
-            "message": "Barang berhasil dihapus"
-        },
+        "status": 204,
+        "body": "",
         "logs": [
             {
                 "action": "create",
@@ -2276,7 +2263,6 @@
     "master.categories.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -2287,7 +2273,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -2309,7 +2297,6 @@
     "master.categories.index.search": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -2320,7 +2307,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -2342,7 +2331,6 @@
     "master.categories.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "code": "CAT-IT",
@@ -2373,8 +2361,6 @@
     "master.categories.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Kategori berhasil ditambahkan.",
             "data": {
                 "id": "<berubah>",
                 "code": "CAT-ANAK",
@@ -2412,10 +2398,12 @@
     "master.categories.store.duplicate": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kode kategori sudah dipakai.",
-            "errors": {
-                "code": "Kode kategori sudah dipakai."
+            "error": {
+                "code": "validation_error",
+                "message": "Kode kategori sudah dipakai.",
+                "fields": {
+                    "code": "Kode kategori sudah dipakai."
+                }
             }
         },
         "logs": [
@@ -2438,10 +2426,12 @@
     "master.categories.store.unknown-parent": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kategori induk tidak ditemukan.",
-            "errors": {
-                "parent_id": "Kategori induk tidak ditemukan."
+            "error": {
+                "code": "validation_error",
+                "message": "Kategori induk tidak ditemukan.",
+                "fields": {
+                    "parent_id": "Kategori induk tidak ditemukan."
+                }
             }
         },
         "logs": [
@@ -2464,10 +2454,12 @@
     "master.categories.update.self-parent": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kategori tidak dapat menjadi induk dirinya sendiri.",
-            "errors": {
-                "parent_id": "Kategori tidak dapat menjadi induk dirinya sendiri."
+            "error": {
+                "code": "validation_error",
+                "message": "Kategori tidak dapat menjadi induk dirinya sendiri.",
+                "fields": {
+                    "parent_id": "Kategori tidak dapat menjadi induk dirinya sendiri."
+                }
             }
         },
         "logs": [
@@ -2490,8 +2482,10 @@
     "master.categories.destroy.in-use": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kategori tidak dapat dihapus karena masih dipakai oleh 6 aset dan 2 barang."
+            "error": {
+                "code": "validation_error",
+                "message": "Kategori tidak dapat dihapus karena masih dipakai oleh 6 aset dan 2 barang."
+            }
         },
         "logs": [
             {
@@ -2513,8 +2507,6 @@
     "master.locations.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Lokasi berhasil ditambahkan.",
             "data": {
                 "id": "<berubah>",
                 "code": "LOC-BARU",
@@ -2551,8 +2543,6 @@
     "master.locations.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data lokasi berhasil diperbarui.",
             "data": {
                 "id": "<berubah>",
                 "code": "LOC-DEV",
@@ -2589,10 +2579,12 @@
     "master.locations.store.duplicate": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kode lokasi sudah dipakai.",
-            "errors": {
-                "code": "Kode lokasi sudah dipakai."
+            "error": {
+                "code": "validation_error",
+                "message": "Kode lokasi sudah dipakai.",
+                "fields": {
+                    "code": "Kode lokasi sudah dipakai."
+                }
             }
         },
         "logs": [
@@ -2615,8 +2607,10 @@
     "master.locations.destroy.in-use": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Lokasi tidak dapat dihapus karena masih dipakai oleh 3 aset."
+            "error": {
+                "code": "validation_error",
+                "message": "Lokasi tidak dapat dihapus karena masih dipakai oleh 3 aset."
+            }
         },
         "logs": [
             {
@@ -2638,8 +2632,10 @@
     "master.locations.destroy": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Lokasi tidak dapat dihapus karena masih dipakai oleh 3 aset."
+            "error": {
+                "code": "validation_error",
+                "message": "Lokasi tidak dapat dihapus karena masih dipakai oleh 3 aset."
+            }
         },
         "logs": [
             {
@@ -2661,7 +2657,6 @@
     "master.employees.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -2676,7 +2671,9 @@
                     "updated_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -2698,7 +2695,6 @@
     "master.employees.index.search": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -2713,7 +2709,9 @@
                     "updated_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -2735,7 +2733,6 @@
     "master.employees.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "employee_number": "EMP-001",
@@ -2769,8 +2766,6 @@
     "master.employees.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Karyawan berhasil ditambahkan.",
             "data": {
                 "id": "<berubah>",
                 "employee_number": "EMP-002",
@@ -2811,10 +2806,12 @@
     "master.employees.store.duplicate": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Nomor karyawan sudah dipakai.",
-            "errors": {
-                "employee_number": "Nomor karyawan sudah dipakai."
+            "error": {
+                "code": "validation_error",
+                "message": "Nomor karyawan sudah dipakai.",
+                "fields": {
+                    "employee_number": "Nomor karyawan sudah dipakai."
+                }
             }
         },
         "logs": [
@@ -2837,10 +2834,12 @@
     "master.employees.store.invalid-email": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Format email tidak valid.",
-            "errors": {
-                "email": "Format email tidak valid."
+            "error": {
+                "code": "validation_error",
+                "message": "Format email tidak valid.",
+                "fields": {
+                    "email": "Format email tidak valid."
+                }
             }
         },
         "logs": [
@@ -2863,8 +2862,6 @@
     "master.employees.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data karyawan berhasil diperbarui.",
             "data": {
                 "id": "<berubah>",
                 "employee_number": "EMP-001",
@@ -2903,11 +2900,8 @@
         ]
     },
     "master.employees.destroy": {
-        "status": 200,
-        "body": {
-            "success": true,
-            "message": "Karyawan berhasil dihapus."
-        },
+        "status": 204,
+        "body": "",
         "logs": [
             {
                 "action": "create",
@@ -2935,7 +2929,6 @@
     "master.suppliers.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -2950,7 +2943,9 @@
                     "updated_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -2972,7 +2967,6 @@
     "master.suppliers.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "code": "SUP-001",
@@ -3006,8 +3000,6 @@
     "master.suppliers.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Supplier berhasil ditambahkan.",
             "data": {
                 "id": "<berubah>",
                 "code": "SUP-002",
@@ -3048,10 +3040,12 @@
     "master.suppliers.store.duplicate": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Kode supplier sudah dipakai.",
-            "errors": {
-                "code": "Kode supplier sudah dipakai."
+            "error": {
+                "code": "validation_error",
+                "message": "Kode supplier sudah dipakai.",
+                "fields": {
+                    "code": "Kode supplier sudah dipakai."
+                }
             }
         },
         "logs": [
@@ -3074,8 +3068,6 @@
     "master.suppliers.update": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Data supplier berhasil diperbarui.",
             "data": {
                 "id": "<berubah>",
                 "code": "SUP-001",
@@ -3114,11 +3106,8 @@
         ]
     },
     "master.suppliers.destroy": {
-        "status": 200,
-        "body": {
-            "success": true,
-            "message": "Supplier berhasil dihapus."
-        },
+        "status": 204,
+        "body": "",
         "logs": [
             {
                 "action": "create",
@@ -3146,8 +3135,10 @@
     "master.destroy.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola data master."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola data master."
+            }
         },
         "logs": [
             {
@@ -3169,7 +3160,6 @@
     "procurement.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -3179,7 +3169,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "draft",
                     "status_label": "Draf",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "reference": null,
                     "notes": "Pembelian untuk dibatalkan",
                     "total_amount": 100000,
@@ -3201,7 +3190,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "received",
                     "status_label": "Diterima",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "reference": null,
                     "notes": "Pembelian yang sudah diterima",
                     "total_amount": 100000,
@@ -3223,7 +3211,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "draft",
                     "status_label": "Draf",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "reference": null,
                     "notes": "Pembelian contoh aset",
                     "total_amount": 24000000,
@@ -3245,7 +3232,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "draft",
                     "status_label": "Draf",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "reference": "INV-FIX-1",
                     "notes": "Pembelian contoh ATK",
                     "total_amount": 12550000,
@@ -3260,7 +3246,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 4
+            "meta": {
+                "count": 4
+            }
         },
         "logs": [
             {
@@ -3282,7 +3270,6 @@
     "procurement.index.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -3292,7 +3279,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "draft",
                     "status_label": "Draf",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "reference": null,
                     "notes": "Pembelian untuk dibatalkan",
                     "total_amount": 100000,
@@ -3314,7 +3300,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "draft",
                     "status_label": "Draf",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "reference": null,
                     "notes": "Pembelian contoh aset",
                     "total_amount": 24000000,
@@ -3336,7 +3321,6 @@
                     "purchase_date": "2026-05-01",
                     "status": "draft",
                     "status_label": "Draf",
-                    "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                     "reference": "INV-FIX-1",
                     "notes": "Pembelian contoh ATK",
                     "total_amount": 12550000,
@@ -3351,7 +3335,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 3
+            "meta": {
+                "count": 3
+            }
         },
         "logs": [
             {
@@ -3373,8 +3359,6 @@
     "procurement.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Pembelian berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "purchase_number": "PO-2026-0001",
@@ -3383,7 +3367,6 @@
                 "purchase_date": "2026-05-02",
                 "status": "draft",
                 "status_label": "Draf",
-                "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "reference": "INV/2026/0502",
                 "notes": "Pengadaan ATK bulan Mei",
                 "total_amount": 24550000,
@@ -3463,11 +3446,13 @@
     "procurement.store.invalid": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Tanggal pembelian tidak valid.",
-            "errors": {
-                "purchase_date": "Tanggal pembelian tidak valid.",
-                "details": "Pembelian harus memiliki minimal satu baris barang."
+            "error": {
+                "code": "validation_error",
+                "message": "Tanggal pembelian tidak valid.",
+                "fields": {
+                    "purchase_date": "Tanggal pembelian tidak valid.",
+                    "details": "Pembelian harus memiliki minimal satu baris barang."
+                }
             }
         },
         "logs": [
@@ -3490,8 +3475,10 @@
     "procurement.store.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola pengadaan."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola pengadaan."
+            }
         },
         "logs": [
             {
@@ -3513,8 +3500,10 @@
     "procurement.show.missing": {
         "status": 404,
         "body": {
-            "success": false,
-            "message": "Pembelian tidak ditemukan."
+            "error": {
+                "code": "not_found",
+                "message": "Pembelian tidak ditemukan."
+            }
         },
         "logs": [
             {
@@ -3536,8 +3525,6 @@
     "procurement.receive.consumable": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Penerimaan barang berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "purchase_number": "PO-FIX-001",
@@ -3546,7 +3533,6 @@
                 "purchase_date": "2026-05-01",
                 "status": "partial",
                 "status_label": "Diterima Sebagian",
-                "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "reference": "INV-FIX-1",
                 "notes": "Pembelian contoh ATK",
                 "total_amount": 12550000,
@@ -3626,8 +3612,6 @@
     "procurement.receive.asset": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Penerimaan barang berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "purchase_number": "PO-FIX-002",
@@ -3636,7 +3620,6 @@
                 "purchase_date": "2026-05-01",
                 "status": "received",
                 "status_label": "Diterima",
-                "status_badge": "bg-success-subtle text-success border border-success-subtle",
                 "reference": null,
                 "notes": "Pembelian contoh aset",
                 "total_amount": 24000000,
@@ -3698,10 +3681,12 @@
     "procurement.receive.over": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Jumlah diterima melebihi sisa pesanan.",
-            "errors": {
-                "details.0.quantity_received": "Jumlah diterima melebihi sisa pesanan."
+            "error": {
+                "code": "validation_error",
+                "message": "Jumlah diterima melebihi sisa pesanan.",
+                "fields": {
+                    "details.0.quantity_received": "Jumlah diterima melebihi sisa pesanan."
+                }
             }
         },
         "logs": [
@@ -3724,8 +3709,10 @@
     "procurement.update.received": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Pembelian yang sudah diproses tidak dapat diubah."
+            "error": {
+                "code": "validation_error",
+                "message": "Pembelian yang sudah diproses tidak dapat diubah."
+            }
         },
         "logs": [
             {
@@ -3747,8 +3734,7 @@
     "procurement.cancel.draft": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pembelian berhasil dibatalkan"
+            "data": null
         },
         "logs": [
             {
@@ -3777,8 +3763,10 @@
     "procurement.cancel.received": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Pembelian yang sudah menerima barang tidak dapat dibatalkan. Koreksi lewat transaksi stok atau penghapusan aset."
+            "error": {
+                "code": "validation_error",
+                "message": "Pembelian yang sudah menerima barang tidak dapat dibatalkan. Koreksi lewat transaksi stok atau penghapusan aset."
+            }
         },
         "logs": [
             {
@@ -3798,11 +3786,8 @@
         ]
     },
     "procurement.destroy.draft": {
-        "status": 200,
-        "body": {
-            "success": true,
-            "message": "Pembelian berhasil dihapus"
-        },
+        "status": 204,
+        "body": "",
         "logs": [
             {
                 "action": "create",
@@ -3830,8 +3815,10 @@
     "procurement.destroy.received": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Pembelian yang sudah diproses tidak dapat dihapus."
+            "error": {
+                "code": "validation_error",
+                "message": "Pembelian yang sudah diproses tidak dapat dihapus."
+            }
         },
         "logs": [
             {
@@ -3853,7 +3840,6 @@
     "stock.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "item_id": 2,
@@ -3867,7 +3853,9 @@
                     "updated_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -3889,7 +3877,6 @@
     "stock.index.low-only": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "item_id": 2,
@@ -3903,7 +3890,9 @@
                     "updated_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -3925,7 +3914,6 @@
     "stock.index.staff": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "item_id": 2,
@@ -3939,7 +3927,9 @@
                     "updated_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -3961,7 +3951,6 @@
     "stock.movements.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -3983,7 +3972,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4005,7 +3996,6 @@
     "stock.movements.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -4027,7 +4017,9 @@
                     "created_at": "<berubah>"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4049,8 +4041,6 @@
     "stock.store.in": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Stok masuk berhasil dicatat",
             "data": {
                 "movement": {
                     "id": "<berubah>",
@@ -4105,8 +4095,6 @@
     "stock.store.out": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Stok keluar berhasil dicatat",
             "data": {
                 "movement": {
                     "id": "<berubah>",
@@ -4161,10 +4149,12 @@
     "stock.store.out.insufficient": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Stok tidak mencukupi. Sisa 4 unit.",
-            "errors": {
-                "quantity": "Stok tidak mencukupi. Sisa 4 unit."
+            "error": {
+                "code": "validation_error",
+                "message": "Stok tidak mencukupi. Sisa 4 unit.",
+                "fields": {
+                    "quantity": "Stok tidak mencukupi. Sisa 4 unit."
+                }
             }
         },
         "logs": [
@@ -4187,10 +4177,12 @@
     "stock.store.adjustment.no-reason": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Alasan koreksi wajib diisi.",
-            "errors": {
-                "reason": "Alasan koreksi wajib diisi."
+            "error": {
+                "code": "validation_error",
+                "message": "Alasan koreksi wajib diisi.",
+                "fields": {
+                    "reason": "Alasan koreksi wajib diisi."
+                }
             }
         },
         "logs": [
@@ -4213,10 +4205,12 @@
     "stock.store.asset-item": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Hanya barang habis pakai yang memiliki saldo stok.",
-            "errors": {
-                "item_id": "Hanya barang habis pakai yang memiliki saldo stok."
+            "error": {
+                "code": "validation_error",
+                "message": "Hanya barang habis pakai yang memiliki saldo stok.",
+                "fields": {
+                    "item_id": "Hanya barang habis pakai yang memiliki saldo stok."
+                }
             }
         },
         "logs": [
@@ -4239,10 +4233,12 @@
     "stock.store.unknown-item": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Barang tidak ditemukan.",
-            "errors": {
-                "item_id": "Barang tidak ditemukan."
+            "error": {
+                "code": "validation_error",
+                "message": "Barang tidak ditemukan.",
+                "fields": {
+                    "item_id": "Barang tidak ditemukan."
+                }
             }
         },
         "logs": [
@@ -4265,7 +4261,6 @@
     "assignments.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -4286,11 +4281,12 @@
                     "received_by_name": "Ahmad Farhan",
                     "status": "active",
                     "status_label": "Aktif",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "notes": "Penempatan contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4312,7 +4308,6 @@
     "assignments.index.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -4333,11 +4328,12 @@
                     "received_by_name": "Ahmad Farhan",
                     "status": "active",
                     "status_label": "Aktif",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "notes": "Penempatan contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4359,7 +4355,6 @@
     "assignments.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -4379,7 +4374,6 @@
                 "received_by_name": "Ahmad Farhan",
                 "status": "active",
                 "status_label": "Aktif",
-                "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "notes": "Penempatan contoh",
                 "history": [
                     {
@@ -4401,7 +4395,6 @@
                         "received_by_name": "Ahmad Farhan",
                         "status": "active",
                         "status_label": "Aktif",
-                        "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                         "notes": "Penempatan contoh"
                     }
                 ]
@@ -4427,8 +4420,10 @@
     "assignments.show.missing": {
         "status": 404,
         "body": {
-            "success": false,
-            "message": "Penempatan tidak ditemukan."
+            "error": {
+                "code": "not_found",
+                "message": "Penempatan tidak ditemukan."
+            }
         },
         "logs": [
             {
@@ -4450,8 +4445,6 @@
     "assignments.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Penempatan aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -4471,7 +4464,6 @@
                 "received_by_name": "Ahmad Farhan",
                 "status": "active",
                 "status_label": "Aktif",
-                "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "notes": "Penempatan tetap"
             }
         },
@@ -4502,10 +4494,12 @@
     "assignments.store.occupied": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset masih berada pada pemegang atau peminjaman lain.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset masih berada pada pemegang atau peminjaman lain.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -4528,10 +4522,12 @@
     "assignments.store.on-loan": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset masih berada pada pemegang atau peminjaman lain.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset masih berada pada pemegang atau peminjaman lain.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -4554,11 +4550,13 @@
     "assignments.store.missing-employee": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Karyawan tidak ditemukan.",
-            "errors": {
-                "employee_id": "Karyawan tidak ditemukan.",
-                "received_by_name": "Nama penerima wajib diisi."
+            "error": {
+                "code": "validation_error",
+                "message": "Karyawan tidak ditemukan.",
+                "fields": {
+                    "employee_id": "Karyawan tidak ditemukan.",
+                    "received_by_name": "Nama penerima wajib diisi."
+                }
             }
         },
         "logs": [
@@ -4581,8 +4579,10 @@
     "assignments.store.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola penempatan."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola penempatan."
+            }
         },
         "logs": [
             {
@@ -4604,8 +4604,6 @@
     "assignments.return": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pengembalian aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -4625,7 +4623,6 @@
                 "received_by_name": "Admin GA",
                 "status": "returned",
                 "status_label": "Dikembalikan",
-                "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "notes": "Penempatan contoh"
             }
         },
@@ -4656,8 +4653,6 @@
     "assignments.return.already-returned": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pengembalian aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -4677,7 +4672,6 @@
                 "received_by_name": "Admin GA",
                 "status": "returned",
                 "status_label": "Dikembalikan",
-                "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "notes": "Penempatan contoh"
             }
         },
@@ -4708,7 +4702,6 @@
     "loans.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -4732,11 +4725,12 @@
                     "purpose": "Proyek audit",
                     "status": "active",
                     "status_label": "Aktif",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "notes": "Peminjaman contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4758,7 +4752,6 @@
     "loans.index.overdue": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -4782,11 +4775,12 @@
                     "purpose": "Proyek audit",
                     "status": "active",
                     "status_label": "Aktif",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "notes": "Peminjaman contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4808,7 +4802,6 @@
     "loans.index.staff": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -4832,11 +4825,12 @@
                     "purpose": "Proyek audit",
                     "status": "active",
                     "status_label": "Aktif",
-                    "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                     "notes": "Peminjaman contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -4858,7 +4852,6 @@
     "loans.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -4881,7 +4874,6 @@
                 "purpose": "Proyek audit",
                 "status": "active",
                 "status_label": "Aktif",
-                "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "notes": "Peminjaman contoh"
             }
         },
@@ -4905,8 +4897,6 @@
     "loans.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Peminjaman aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -4929,7 +4919,6 @@
                 "purpose": "Keperluan dinas luar",
                 "status": "active",
                 "status_label": "Aktif",
-                "status_badge": "bg-primary-subtle text-primary border border-primary-subtle",
                 "notes": null
             }
         },
@@ -4960,10 +4949,12 @@
     "loans.store.already-loaned": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset sedang dipinjam dan belum dikembalikan.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset sedang dipinjam dan belum dikembalikan.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -4986,10 +4977,12 @@
     "loans.store.maintenance": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset sedang dalam perbaikan.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset sedang dalam perbaikan.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -5012,10 +5005,12 @@
     "loans.store.assigned": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset sedang berada pada pemegang lain.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset sedang berada pada pemegang lain.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -5038,10 +5033,12 @@
     "loans.store.invalid-due": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Jatuh tempo tidak valid.",
-            "errors": {
-                "due_at": "Jatuh tempo tidak valid."
+            "error": {
+                "code": "validation_error",
+                "message": "Jatuh tempo tidak valid.",
+                "fields": {
+                    "due_at": "Jatuh tempo tidak valid."
+                }
             }
         },
         "logs": [
@@ -5064,8 +5061,6 @@
     "loans.return": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pengembalian aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5088,7 +5083,6 @@
                 "purpose": "Proyek audit",
                 "status": "returned",
                 "status_label": "Dikembalikan",
-                "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "notes": "Peminjaman contoh"
             }
         },
@@ -5119,8 +5113,6 @@
     "loans.return.already-returned": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pengembalian aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5143,7 +5135,6 @@
                 "purpose": "Proyek audit",
                 "status": "returned",
                 "status_label": "Dikembalikan",
-                "status_badge": "bg-secondary-subtle text-secondary border border-secondary-subtle",
                 "notes": "Peminjaman contoh"
             }
         },
@@ -5174,7 +5165,6 @@
     "transfers.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -5191,7 +5181,6 @@
                     "reason": "Perlu perbaikan di ruang servis",
                     "status": "pending",
                     "status_label": "Menunggu",
-                    "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                     "executed_by_name": "Admin GA",
                     "completed_at": "<berubah>",
                     "cancelled_at": "<berubah>",
@@ -5199,7 +5188,9 @@
                     "notes": "Mutasi contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -5221,7 +5212,6 @@
     "transfers.index.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -5238,7 +5228,6 @@
                     "reason": "Perlu perbaikan di ruang servis",
                     "status": "pending",
                     "status_label": "Menunggu",
-                    "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                     "executed_by_name": "Admin GA",
                     "completed_at": "<berubah>",
                     "cancelled_at": "<berubah>",
@@ -5246,7 +5235,9 @@
                     "notes": "Mutasi contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -5268,7 +5259,6 @@
     "transfers.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5284,7 +5274,6 @@
                 "reason": "Perlu perbaikan di ruang servis",
                 "status": "pending",
                 "status_label": "Menunggu",
-                "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "executed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "cancelled_at": "<berubah>",
@@ -5312,8 +5301,6 @@
     "transfers.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Mutasi aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5329,7 +5316,6 @@
                 "reason": "Relokasi ruang kerja",
                 "status": "pending",
                 "status_label": "Menunggu",
-                "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "executed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "cancelled_at": "<berubah>",
@@ -5364,10 +5350,12 @@
     "transfers.store.same-location": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Lokasi tujuan sama dengan lokasi aset saat ini.",
-            "errors": {
-                "to_location_id": "Lokasi tujuan sama dengan lokasi aset saat ini."
+            "error": {
+                "code": "validation_error",
+                "message": "Lokasi tujuan sama dengan lokasi aset saat ini.",
+                "fields": {
+                    "to_location_id": "Lokasi tujuan sama dengan lokasi aset saat ini."
+                }
             }
         },
         "logs": [
@@ -5390,11 +5378,13 @@
     "transfers.store.pending-exists": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Masih ada mutasi yang belum diselesaikan untuk aset ini.",
-            "errors": {
-                "asset_id": "<berubah>",
-                "to_location_id": "Lokasi tujuan sama dengan lokasi aset saat ini."
+            "error": {
+                "code": "validation_error",
+                "message": "Masih ada mutasi yang belum diselesaikan untuk aset ini.",
+                "fields": {
+                    "asset_id": "<berubah>",
+                    "to_location_id": "Lokasi tujuan sama dengan lokasi aset saat ini."
+                }
             }
         },
         "logs": [
@@ -5417,11 +5407,13 @@
     "transfers.store.disposed": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset yang sudah dihapus tidak dapat dimutasi.",
-            "errors": {
-                "asset_id": "<berubah>",
-                "to_location_id": "Lokasi tujuan sama dengan lokasi aset saat ini."
+            "error": {
+                "code": "validation_error",
+                "message": "Aset yang sudah dihapus tidak dapat dimutasi.",
+                "fields": {
+                    "asset_id": "<berubah>",
+                    "to_location_id": "Lokasi tujuan sama dengan lokasi aset saat ini."
+                }
             }
         },
         "logs": [
@@ -5444,8 +5436,10 @@
     "transfers.store.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola mutasi aset."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola mutasi aset."
+            }
         },
         "logs": [
             {
@@ -5467,8 +5461,6 @@
     "transfers.complete": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Mutasi aset berhasil diselesaikan",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5484,7 +5476,6 @@
                 "reason": "Perlu perbaikan di ruang servis",
                 "status": "completed",
                 "status_label": "Selesai",
-                "status_badge": "bg-success-subtle text-success border border-success-subtle",
                 "executed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "cancelled_at": "<berubah>",
@@ -5519,8 +5510,6 @@
     "transfers.cancel": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Mutasi aset berhasil dibatalkan",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5536,7 +5525,6 @@
                 "reason": "Perlu perbaikan di ruang servis",
                 "status": "cancelled",
                 "status_label": "Dibatalkan",
-                "status_badge": "bg-danger-subtle text-danger border border-danger-subtle",
                 "executed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "cancelled_at": "<berubah>",
@@ -5571,7 +5559,6 @@
     "maintenances.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -5589,7 +5576,6 @@
                     "next_schedule": null,
                     "status": "ongoing",
                     "status_label": "Sedang Dikerjakan",
-                    "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                     "performed_by_name": "Admin GA",
                     "completed_at": "<berubah>",
                     "notes": "Pemeliharaan contoh"
@@ -5610,13 +5596,14 @@
                     "next_schedule": null,
                     "status": "completed",
                     "status_label": "Selesai",
-                    "status_badge": "bg-success-subtle text-success border border-success-subtle",
                     "performed_by_name": "Admin GA",
                     "completed_at": "<berubah>",
                     "notes": "Pemeliharaan yang sudah selesai"
                 }
             ],
-            "count": 2
+            "meta": {
+                "count": 2
+            }
         },
         "logs": [
             {
@@ -5638,7 +5625,6 @@
     "maintenances.index.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -5656,13 +5642,14 @@
                     "next_schedule": null,
                     "status": "ongoing",
                     "status_label": "Sedang Dikerjakan",
-                    "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                     "performed_by_name": "Admin GA",
                     "completed_at": "<berubah>",
                     "notes": "Pemeliharaan contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -5684,7 +5671,6 @@
     "maintenances.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5701,7 +5687,6 @@
                 "next_schedule": null,
                 "status": "ongoing",
                 "status_label": "Sedang Dikerjakan",
-                "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "performed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "notes": "Pemeliharaan contoh"
@@ -5727,8 +5712,6 @@
     "maintenances.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Pemeliharaan aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5745,7 +5728,6 @@
                 "next_schedule": null,
                 "status": "ongoing",
                 "status_label": "Sedang Dikerjakan",
-                "status_badge": "bg-warning-subtle text-warning border border-warning-subtle",
                 "performed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "notes": null
@@ -5778,10 +5760,12 @@
     "maintenances.store.ongoing": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Masih ada pemeliharaan yang belum selesai untuk aset ini.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Masih ada pemeliharaan yang belum selesai untuk aset ini.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -5804,10 +5788,12 @@
     "maintenances.store.on-loan": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Tarik kembali aset dari pemegang sebelum memeliharanya.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Tarik kembali aset dari pemegang sebelum memeliharanya.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -5830,10 +5816,12 @@
     "maintenances.store.invalid-date": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Tanggal pemeliharaan tidak valid.",
-            "errors": {
-                "maintenance_date": "Tanggal pemeliharaan tidak valid."
+            "error": {
+                "code": "validation_error",
+                "message": "Tanggal pemeliharaan tidak valid.",
+                "fields": {
+                    "maintenance_date": "Tanggal pemeliharaan tidak valid."
+                }
             }
         },
         "logs": [
@@ -5856,8 +5844,10 @@
     "maintenances.store.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola pemeliharaan aset."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola pemeliharaan aset."
+            }
         },
         "logs": [
             {
@@ -5879,8 +5869,6 @@
     "maintenances.complete": {
         "status": 200,
         "body": {
-            "success": true,
-            "message": "Pemeliharaan aset berhasil diselesaikan",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -5897,7 +5885,6 @@
                 "next_schedule": "2026-11-02",
                 "status": "completed",
                 "status_label": "Selesai",
-                "status_badge": "bg-success-subtle text-success border border-success-subtle",
                 "performed_by_name": "Admin GA",
                 "completed_at": "<berubah>",
                 "notes": "Pemeliharaan contoh"
@@ -5930,10 +5917,12 @@
     "maintenances.complete.already-done": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Pemeliharaan ini sudah selesai atau dibatalkan.",
-            "errors": {
-                "status": "Pemeliharaan ini sudah selesai atau dibatalkan."
+            "error": {
+                "code": "validation_error",
+                "message": "Pemeliharaan ini sudah selesai atau dibatalkan.",
+                "fields": {
+                    "status": "Pemeliharaan ini sudah selesai atau dibatalkan."
+                }
             }
         },
         "logs": [
@@ -5956,7 +5945,6 @@
     "disposals.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -5976,7 +5964,9 @@
                     "notes": "Penghapusan contoh"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -5998,7 +5988,6 @@
     "disposals.show": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -6037,8 +6026,6 @@
     "disposals.store": {
         "status": 201,
         "body": {
-            "success": true,
-            "message": "Penghapusan aset berhasil dicatat",
             "data": {
                 "id": "<berubah>",
                 "asset_id": "<berubah>",
@@ -6084,10 +6071,12 @@
     "disposals.store.already-disposed": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset ini sudah dihapus sebelumnya.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset ini sudah dihapus sebelumnya.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -6110,10 +6099,12 @@
     "disposals.store.on-loan": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Tarik kembali aset dan selesaikan pemeliharaan sebelum menghapusnya.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Tarik kembali aset dan selesaikan pemeliharaan sebelum menghapusnya.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -6136,10 +6127,12 @@
     "disposals.store.no-reason": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Alasan penghapusan wajib diisi.",
-            "errors": {
-                "reason": "Alasan penghapusan wajib diisi."
+            "error": {
+                "code": "validation_error",
+                "message": "Alasan penghapusan wajib diisi.",
+                "fields": {
+                    "reason": "Alasan penghapusan wajib diisi."
+                }
             }
         },
         "logs": [
@@ -6162,8 +6155,10 @@
     "disposals.store.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk mengelola penghapusan aset."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk mengelola penghapusan aset."
+            }
         },
         "logs": [
             {
@@ -6185,10 +6180,12 @@
     "disposals.guard.on-disposed-asset": {
         "status": 422,
         "body": {
-            "success": false,
-            "message": "Aset yang sudah dihapus tidak dapat dipakai transaksi baru.",
-            "errors": {
-                "asset_id": "<berubah>"
+            "error": {
+                "code": "validation_error",
+                "message": "Aset yang sudah dihapus tidak dapat dipakai transaksi baru.",
+                "fields": {
+                    "asset_id": "<berubah>"
+                }
             }
         },
         "logs": [
@@ -6211,7 +6208,6 @@
     "reports.summary": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "assets_total": 6,
                 "assets_by_status": [
@@ -6261,7 +6257,7 @@
                 "maintenance_cost_this_year": 900000,
                 "maintenance_cost_this_year_formatted": "Rp 900.000",
                 "disposals_this_year": 1,
-                "active_users": 2,
+                "active_users": 3,
                 "activity_last_7_days": "<berubah>"
             }
         },
@@ -6285,7 +6281,6 @@
     "reports.summary.staff": {
         "status": 200,
         "body": {
-            "success": true,
             "data": {
                 "assets_total": 6,
                 "assets_by_status": [
@@ -6335,7 +6330,7 @@
                 "maintenance_cost_this_year": 900000,
                 "maintenance_cost_this_year_formatted": "Rp 900.000",
                 "disposals_this_year": 1,
-                "active_users": 2,
+                "active_users": 3,
                 "activity_last_7_days": "<berubah>"
             }
         },
@@ -6494,7 +6489,6 @@
     "activity-logs.index": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -6523,7 +6517,9 @@
                     "created_at_formatted": "01 Mei 2026 08:00"
                 }
             ],
-            "count": 2
+            "meta": {
+                "count": 2
+            }
         },
         "logs": [
             {
@@ -6545,7 +6541,6 @@
     "activity-logs.index.filtered": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 {
                     "id": "<berubah>",
@@ -6561,7 +6556,9 @@
                     "created_at_formatted": "01 Mei 2026 08:00"
                 }
             ],
-            "count": 1
+            "meta": {
+                "count": 1
+            }
         },
         "logs": [
             {
@@ -6583,8 +6580,10 @@
     "activity-logs.index.staff": {
         "status": 403,
         "body": {
-            "success": false,
-            "message": "Anda tidak memiliki izin untuk melihat audit trail."
+            "error": {
+                "code": "forbidden",
+                "message": "Anda tidak memiliki izin untuk melihat audit trail."
+            }
         },
         "logs": [
             {
@@ -6606,7 +6605,6 @@
     "activity-logs.actions": {
         "status": 200,
         "body": {
-            "success": true,
             "data": [
                 "create",
                 "user.create"
@@ -6629,11 +6627,209 @@
             }
         ]
     },
+    "auth.login": {
+        "status": 200,
+        "body": {
+            "data": {
+                "token": "<berubah>",
+                "user": {
+                    "id": "<berubah>",
+                    "name": "Admin GA",
+                    "email": "admin@kantor.id",
+                    "role": "admin",
+                    "is_active": true,
+                    "last_login_at": "<berubah>",
+                    "created_at": "<berubah>",
+                    "updated_at": "<berubah>",
+                    "role_label": "Administrator",
+                    "status_label": "Aktif",
+                    "last_login_formatted": "<berubah>"
+                }
+            }
+        },
+        "logs": [
+            {
+                "action": "create",
+                "subject_type": "asset",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "user.create",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "login",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Pengguna Admin GA (admin@kantor.id) berhasil login ke sistem.",
+                "ip_address": "127.0.0.1"
+            }
+        ]
+    },
+    "auth.login.invalid": {
+        "status": 401,
+        "body": {
+            "error": {
+                "code": "invalid_credentials",
+                "message": "Email atau kata sandi salah."
+            }
+        },
+        "logs": [
+            {
+                "action": "create",
+                "subject_type": "asset",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "user.create",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "login_failed",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Percobaan login gagal untuk akun admin@kantor.id.",
+                "ip_address": "127.0.0.1"
+            }
+        ]
+    },
+    "auth.login.inactive": {
+        "status": 403,
+        "body": {
+            "error": {
+                "code": "inactive_account",
+                "message": "Akun Anda tidak aktif. Hubungi administrator."
+            }
+        },
+        "logs": [
+            {
+                "action": "create",
+                "subject_type": "asset",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "user.create",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "login_failed",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Percobaan login gagal untuk akun nonaktif@kantor.id.",
+                "ip_address": "127.0.0.1"
+            }
+        ]
+    },
+    "auth.login.locked": {
+        "status": 423,
+        "body": {
+            "error": {
+                "code": "account_locked",
+                "message": "Akun terkunci sementara karena percobaan login gagal berulang. Coba lagi dalam <menit> menit."
+            }
+        },
+        "logs": [
+            {
+                "action": "create",
+                "subject_type": "asset",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "user.create",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
+                "ip_address": "127.0.0.1"
+            }
+        ]
+    },
+    "auth.me": {
+        "status": 200,
+        "body": {
+            "data": {
+                "user": {
+                    "id": "<berubah>",
+                    "name": "Admin GA",
+                    "email": "admin@kantor.id",
+                    "role": "admin",
+                    "is_active": true,
+                    "last_login_at": "<berubah>",
+                    "created_at": "<berubah>",
+                    "updated_at": "<berubah>",
+                    "role_label": "Administrator",
+                    "status_label": "Aktif",
+                    "last_login_formatted": "<berubah>"
+                }
+            }
+        },
+        "logs": [
+            {
+                "action": "create",
+                "subject_type": "asset",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "user.create",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
+                "ip_address": "127.0.0.1"
+            }
+        ]
+    },
+    "auth.logout": {
+        "status": 204,
+        "body": "",
+        "logs": [
+            {
+                "action": "create",
+                "subject_type": "asset",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "user.create",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
+                "ip_address": "127.0.0.1"
+            },
+            {
+                "action": "logout",
+                "subject_type": "user",
+                "subject_id": "<berubah>",
+                "description": "Pengguna Staf GA (staf@kantor.id) keluar dari sistem.",
+                "ip_address": "127.0.0.1"
+            }
+        ]
+    },
     "auth.unauthenticated": {
         "status": 401,
         "body": {
-            "success": false,
-            "message": "Sesi tidak ditemukan atau telah berakhir. Silakan login kembali."
+            "error": {
+                "code": "unauthenticated",
+                "message": "Sesi tidak ditemukan atau telah berakhir. Silakan login kembali."
+            }
         },
         "logs": [
             {
@@ -6655,31 +6851,10 @@
     "auth.unauthenticated.post": {
         "status": 401,
         "body": {
-            "success": false,
-            "message": "Sesi tidak ditemukan atau telah berakhir. Silakan login kembali."
-        },
-        "logs": [
-            {
-                "action": "create",
-                "subject_type": "asset",
-                "subject_id": "<berubah>",
-                "description": "Menambahkan aset Dell Latitude 7420 (AST-FIX-001)",
-                "ip_address": "127.0.0.1"
-            },
-            {
-                "action": "user.create",
-                "subject_type": "user",
-                "subject_id": "<berubah>",
-                "description": "Menambahkan pengguna Staf GA (staf@kantor.id) dengan peran Staf",
-                "ip_address": "127.0.0.1"
+            "error": {
+                "code": "unauthenticated",
+                "message": "Sesi tidak ditemukan atau telah berakhir. Silakan login kembali."
             }
-        ]
-    },
-    "csrf.invalid": {
-        "status": 403,
-        "body": {
-            "success": false,
-            "message": "Token keamanan tidak valid. Muat ulang halaman lalu coba lagi."
         },
         "logs": [
             {
@@ -6701,8 +6876,10 @@
     "route.not-found": {
         "status": 404,
         "body": {
-            "success": false,
-            "message": "Endpoint tidak ditemukan: GET /tidak-ada"
+            "error": {
+                "code": "not_found",
+                "message": "Endpoint tidak ditemukan: GET /tidak-ada"
+            }
         },
         "logs": [
             {
@@ -6722,10 +6899,12 @@
         ]
     },
     "route.method-mismatch": {
-        "status": 404,
+        "status": 405,
         "body": {
-            "success": false,
-            "message": "Endpoint tidak ditemukan: PATCH /assets/1"
+            "error": {
+                "code": "method_not_allowed",
+                "message": "Metode PATCH tidak didukung untuk endpoint /assets/1."
+            }
         },
         "logs": [
             {

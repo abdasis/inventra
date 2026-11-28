@@ -228,8 +228,10 @@ final class AssetRepository
      */
     public function countByCodePrefix(string $prefix): int
     {
-        $pattern = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $prefix) . '%';
-        $stmt = $this->db->prepare("SELECT COUNT(*) FROM assets WHERE asset_code LIKE ? ESCAPE '\\'");
+        // Karakter escape "!" dipakai agar tidak bergantung pada aturan backslash
+        // MySQL; perilakunya sama di MySQL maupun SQLite.
+        $pattern = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $prefix) . '%';
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM assets WHERE asset_code LIKE ? ESCAPE '!'");
         $stmt->execute([$pattern]);
         return (int)$stmt->fetchColumn();
     }

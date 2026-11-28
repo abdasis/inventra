@@ -94,7 +94,6 @@ final readonly class AssetLoanDTO
             'purpose' => $this->purpose,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
-            'status_badge' => $this->status->badgeClass(),
             'notes' => $this->notes,
         ];
     }

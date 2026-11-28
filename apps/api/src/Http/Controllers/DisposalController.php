@@ -54,7 +54,7 @@ final class DisposalController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json(), $this->actorName());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     private function requireAdmin(): void

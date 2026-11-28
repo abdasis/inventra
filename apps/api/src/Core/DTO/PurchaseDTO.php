@@ -74,7 +74,6 @@ final readonly class PurchaseDTO
             'purchase_date' => $this->purchaseDate,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
-            'status_badge' => $this->status->badgeClass(),
             'reference' => $this->reference,
             'notes' => $this->notes,
             'total_amount' => $this->totalAmount,

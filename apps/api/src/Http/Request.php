@@ -119,6 +119,21 @@ final class Request
         return is_string($value) ? $value : null;
     }
 
+    /**
+     * Token dari header "Authorization: Bearer <token>", atau null bila tidak ada.
+     */
+    public function bearerToken(): ?string
+    {
+        $header = $this->header('Authorization');
+        if ($header === null || preg_match('/^Bearer\s+(.+)$/i', trim($header), $matches) !== 1) {
+            return null;
+        }
+
+        $token = trim($matches[1]);
+
+        return $token === '' ? null : $token;
+    }
+
     public function ip(): ?string
     {
         $value = $_SERVER['REMOTE_ADDR'] ?? null;

@@ -23,13 +23,4 @@ enum MaintenanceStatus: string
             self::Cancelled => 'Dibatalkan',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::Ongoing => 'bg-warning-subtle text-warning border border-warning-subtle',
-            self::Completed => 'bg-success-subtle text-success border border-success-subtle',
-            self::Cancelled => 'bg-danger-subtle text-danger border border-danger-subtle',
-        };
-    }
 }

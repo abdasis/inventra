@@ -309,8 +309,10 @@ final class PurchaseRepository
      */
     public function countByNumberPrefix(string $prefix): int
     {
-        $pattern = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $prefix) . '%';
-        $stmt = $this->db->prepare("SELECT COUNT(*) FROM purchases WHERE purchase_number LIKE ? ESCAPE '\\'");
+        // Karakter escape "!" dipakai agar tidak bergantung pada aturan backslash
+        // MySQL; perilakunya sama di MySQL maupun SQLite.
+        $pattern = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $prefix) . '%';
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM purchases WHERE purchase_number LIKE ? ESCAPE '!'");
         $stmt->execute([$pattern]);
         return (int)$stmt->fetchColumn();
     }

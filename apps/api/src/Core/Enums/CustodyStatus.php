@@ -21,12 +21,4 @@ enum CustodyStatus: string
             self::Returned => 'Dikembalikan',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::Active => 'bg-primary-subtle text-primary border border-primary-subtle',
-            self::Returned => 'bg-secondary-subtle text-secondary border border-secondary-subtle',
-        };
-    }
 }

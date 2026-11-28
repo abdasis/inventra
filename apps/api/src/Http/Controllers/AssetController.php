@@ -66,19 +66,19 @@ final class AssetController
     public function store(Request $request): void
     {
         $result = $this->service->create($request->json());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function update(Request $request): void
     {
         $result = $this->service->update($this->assetId($request), $request->json());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function destroy(Request $request): void
     {
-        $result = $this->service->delete($this->assetId($request), Auth::isAdmin());
-        Response::message($result['message']);
+        $this->service->delete($this->assetId($request), Auth::isAdmin());
+        Response::noContent();
     }
 
     public function checkOut(Request $request): void
@@ -89,7 +89,7 @@ final class AssetController
             $this->actorName()
         );
 
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function checkIn(Request $request): void
@@ -100,7 +100,7 @@ final class AssetController
             $this->actorName()
         );
 
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function stats(): void

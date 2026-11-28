@@ -22,13 +22,4 @@ enum MaintenanceType: string
             self::Inspection => 'Inspeksi',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::Preventive => 'bg-info-subtle text-info border border-info-subtle',
-            self::Corrective => 'bg-warning-subtle text-warning border border-warning-subtle',
-            self::Inspection => 'bg-secondary-subtle text-secondary border border-secondary-subtle',
-        };
-    }
 }

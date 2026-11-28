@@ -67,7 +67,7 @@ final class AssignmentController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json(), $this->actorName());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function return(Request $request): void
@@ -75,7 +75,7 @@ final class AssignmentController
         $this->requireAdmin();
 
         $result = $this->service->return($this->assignmentId($request), $request->json(), $this->actorName());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     private function requireAdmin(): void

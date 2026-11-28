@@ -16,6 +16,7 @@ use Inventra\Core\Actions\Location\UpdateLocationAction;
 use Inventra\Core\Actions\Supplier\CreateSupplierAction;
 use Inventra\Core\Actions\Supplier\DeleteSupplierAction;
 use Inventra\Core\Actions\Supplier\UpdateSupplierAction;
+use Inventra\Core\Auth\Auth;
 use Inventra\Core\Database\Connection;
 use Inventra\Core\Exceptions\NotFoundException;
 use Inventra\Core\Exceptions\ValidationException;
@@ -135,7 +136,13 @@ try {
 }
 
 Connection::setInstance($sqlite);
-$_SESSION['user_id'] = 1;
+Auth::setUser([
+    'id' => 1,
+    'name' => 'Admin GA',
+    'email' => 'admin@kantor.id',
+    'role' => 'admin',
+    'is_active' => 1,
+]);
 
 $ipAddress = '127.0.0.1';
 

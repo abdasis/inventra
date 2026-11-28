@@ -22,13 +22,4 @@ enum StockMovementType: string
             self::Adjustment => 'Koreksi Stok',
         };
     }
-
-    public function badgeClass(): string
-    {
-        return match ($this) {
-            self::In => 'bg-success-subtle text-success border border-success-subtle',
-            self::Out => 'bg-danger-subtle text-danger border border-danger-subtle',
-            self::Adjustment => 'bg-warning-subtle text-warning border border-warning-subtle',
-        };
-    }
 }

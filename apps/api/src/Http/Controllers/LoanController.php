@@ -53,13 +53,13 @@ final class LoanController
     public function store(Request $request): void
     {
         $result = $this->service->create($request->json(), $this->actorName());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function return(Request $request): void
     {
         $result = $this->service->return($this->loanId($request), $request->json(), $this->actorName());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     private function loanId(Request $request): int

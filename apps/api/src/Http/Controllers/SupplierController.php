@@ -48,7 +48,7 @@ final class SupplierController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function update(Request $request): void
@@ -56,15 +56,15 @@ final class SupplierController
         $this->requireAdmin();
 
         $result = $this->service->update($this->supplierId($request), $request->json());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function destroy(Request $request): void
     {
         $this->requireAdmin();
 
-        $result = $this->service->delete($this->supplierId($request));
-        Response::message($result['message']);
+        $this->service->delete($this->supplierId($request));
+        Response::noContent();
     }
 
     private function requireAdmin(): void

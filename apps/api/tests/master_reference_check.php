@@ -188,7 +188,6 @@ $check('3. CRUD barang dengan DTO', static function () use ($itemService, $itemR
     assert($consumable['data']['unit_name'] === 'Rim');
     assert($consumable['data']['item_type'] === 'consumable');
     assert($consumable['data']['item_type_label'] === 'Barang Habis Pakai');
-    assert($consumable['data']['item_type_badge'] !== '');
     assert($consumable['data']['minimum_stock'] === 20);
     assert($consumable['data']['brand'] === 'Sidu');
     $a4Id = (int)$consumable['data']['id'];

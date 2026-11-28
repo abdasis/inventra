@@ -81,7 +81,6 @@ final readonly class ItemDTO
             'unit_name' => $this->unitName,
             'item_type' => $this->itemType->value,
             'item_type_label' => $this->itemType->label(),
-            'item_type_badge' => $this->itemType->badgeClass(),
             'minimum_stock' => $this->minimumStock,
             'description' => $this->description,
         ];

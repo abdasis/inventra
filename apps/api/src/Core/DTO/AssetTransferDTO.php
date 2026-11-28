@@ -8,8 +8,8 @@ use Inventra\Core\Enums\TransferStatus;
 
 /**
  * Satu baris mutasi aset siap tampil. Nama aset dan lokasi asal/tujuan diisi dari
- * join daftar supaya frontend tidak perlu meresolusinya sendiri; label dan badge
- * statusnya dihitung di sini.
+ * join daftar supaya frontend tidak perlu meresolusinya sendiri; label statusnya
+ * dihitung di sini.
  */
 final readonly class AssetTransferDTO
 {
@@ -81,7 +81,6 @@ final readonly class AssetTransferDTO
             'reason' => $this->reason,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
-            'status_badge' => $this->status->badgeClass(),
             'executed_by_name' => $this->executedByName,
             'completed_at' => $this->completedAt,
             'cancelled_at' => $this->cancelledAt,

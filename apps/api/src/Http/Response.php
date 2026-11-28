@@ -10,41 +10,40 @@ namespace Inventra\Api\Http;
  */
 final class Response
 {
+    /**
+     * Envelope sukses. Bila $count dikirim, respons memuat meta.count untuk
+     * daftar; objek tunggal cukup membawa data.
+     */
     public static function success(mixed $data = null, ?int $count = null, int $status = 200): void
     {
-        $payload = ['success' => true, 'data' => $data];
+        $payload = ['data' => $data];
         if ($count !== null) {
-            $payload['count'] = $count;
+            $payload['meta'] = ['count' => $count];
         }
 
         self::send($status, $payload);
     }
 
     /**
-     * Respons sukses bernarasi. Urutan key (success, message, data) bagian dari
-     * kontrak respons, dan "data" hanya ikut bila memang ada isinya.
+     * @param array<string, string> $fields
      */
-    public static function message(string $message, int $status = 200, mixed $data = null): void
+    public static function error(string $code, string $message, int $status, array $fields = []): void
     {
-        $payload = ['success' => true, 'message' => $message];
-        if ($data !== null) {
-            $payload['data'] = $data;
+        $error = ['code' => $code, 'message' => $message];
+        if ($fields !== []) {
+            $error['fields'] = $fields;
         }
 
-        self::send($status, $payload);
+        self::send($status, ['error' => $error]);
     }
 
     /**
-     * @param array<string, string> $errors
+     * Respons tanpa body untuk operasi hapus dan logout.
      */
-    public static function error(string $message, int $status, array $errors = []): void
+    public static function noContent(): void
     {
-        $payload = ['success' => false, 'message' => $message];
-        if ($errors !== []) {
-            $payload['errors'] = $errors;
-        }
-
-        self::send($status, $payload);
+        http_response_code(204);
+        exit;
     }
 
     /**

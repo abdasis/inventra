@@ -6,16 +6,11 @@ require_once __DIR__ . '/../../../vendor/autoload.php';
 
 use Inventra\Api\Http\ExceptionHandler;
 use Inventra\Api\Http\Request;
-use Inventra\Core\Auth\Auth;
 
 $request = Request::fromGlobals();
 
-// Dashboard dan API dilayani dari origin yang sama, jadi CORS tidak dibutuhkan.
-// Wildcard "Access-Control-Allow-Origin: *" juga tidak boleh berdampingan dengan cookie session.
-// Bila kelak dipakai lintas origin: refleksikan origin dari APP_URL, kirim
-// "Access-Control-Allow-Credentials: true" beserta "Vary: Origin".
-Auth::start($request->isSecure());
-
+// API hanya melayani JSON dari origin yang sama. Autentikasi memakai Bearer
+// token, bukan cookie, jadi tidak ada sesi PHP yang perlu dimulai di sini.
 $router = (require __DIR__ . '/../routes/api.php')($request);
 
 try {

@@ -37,7 +37,6 @@ final class UserDTO
             'created_at' => $user['created_at'] ?? null,
             'updated_at' => $user['updated_at'] ?? null,
             'role_label' => $role?->label(),
-            'role_badge_class' => $role?->badgeClass(),
             'status_label' => $isActive ? 'Aktif' : 'Nonaktif',
             'last_login_formatted' => self::formatLastLogin($user['last_login_at'] ?? null),
         ];

@@ -38,6 +38,8 @@ const VOLATILE_KEYS = [
     'last_login_at',
     'last_login_formatted',
     'locked_until',
+    // Token sesi dibuat acak pada setiap login.
+    'token',
 ];
 
 $admin = 1;
@@ -52,7 +54,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'name' => 'Laptop Uji',
             'category_id' => 1,
@@ -68,38 +69,33 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => '   '],
     ],
     'assets.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/assets/1',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Dell Latitude 7420 (revisi)', 'category_id' => 1, 'location_id' => 1, 'status' => 'maintenance'],
     ],
-    'assets.destroy.staff' => ['method' => 'DELETE', 'uri' => '/api/v1/assets/1', 'actor' => $staff, 'csrf' => true],
-    'assets.destroy.missing.staff' => ['method' => 'DELETE', 'uri' => '/api/v1/assets/999', 'actor' => $staff, 'csrf' => true],
-    'assets.destroy.admin' => ['method' => 'DELETE', 'uri' => '/api/v1/assets/1', 'actor' => $admin, 'csrf' => true],
+    'assets.destroy.staff' => ['method' => 'DELETE', 'uri' => '/api/v1/assets/1', 'actor' => $staff],
+    'assets.destroy.missing.staff' => ['method' => 'DELETE', 'uri' => '/api/v1/assets/999', 'actor' => $staff],
+    'assets.destroy.admin' => ['method' => 'DELETE', 'uri' => '/api/v1/assets/1', 'actor' => $admin],
     'assets.checkout' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets/1/checkout',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['recipient_name' => 'Budi Santoso', 'target_location_id' => 2, 'notes' => 'Untuk proyek migrasi'],
     ],
     'assets.checkout.invalid' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets/1/checkout',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [],
     ],
     'assets.checkin' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets/2/checkin',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['return_location_id' => 1, 'notes' => 'Kembali lengkap'],
     ],
     'assets.stats' => ['method' => 'GET', 'uri' => '/api/v1/stats', 'actor' => $admin],
@@ -111,7 +107,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/users',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'name' => 'Rina Operator',
             'email' => 'rina@kantor.id',
@@ -125,32 +120,28 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/users',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => '', 'email' => 'bukan-email', 'password' => '123', 'password_confirmation' => '456', 'role' => 'superuser'],
     ],
     'users.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/users/2',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Staf GA Utama', 'email' => 'staf@kantor.id', 'role' => 'staff', 'is_active' => true],
     ],
     'users.update.self-deactivate' => [
         'method' => 'PUT',
         'uri' => '/api/v1/users/1',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Admin GA', 'email' => 'admin@kantor.id', 'role' => 'admin', 'is_active' => false],
     ],
-    'users.toggle-active' => ['method' => 'POST', 'uri' => '/api/v1/users/2/toggle-active', 'actor' => $admin, 'csrf' => true],
-    'users.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/users/2', 'actor' => $admin, 'csrf' => true],
+    'users.toggle-active' => ['method' => 'POST', 'uri' => '/api/v1/users/2/toggle-active', 'actor' => $admin],
+    'users.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/users/2', 'actor' => $admin],
     // Registrasi aset: kode unik wajib, kategori bisa diambil dari jenis barang,
     // registrasi massal, dan pemegang tidak diusik oleh penyuntingan data.
     'assets.store.with-item' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'name' => 'Laptop Operasional Baru',
             'item_id' => 1,
@@ -166,7 +157,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'name' => 'Kursi Ergonomis Massal',
             'category_id' => 1,
@@ -178,28 +168,24 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Aset Kode Duplikat', 'category_id' => 1, 'location_id' => 1, 'asset_code' => 'AST-FIX-001'],
     ],
     'assets.store.unknown-item' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Aset Jenis Ngawur', 'item_id' => 999, 'location_id' => 1],
     ],
     'assets.store.invalid-quantity' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Aset Jumlah Ngawur', 'category_id' => 1, 'location_id' => 1, 'quantity' => 51],
     ],
     'assets.store.warranty-before-purchase' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'name' => 'Aset Garansi Terbalik',
             'category_id' => 1,
@@ -212,7 +198,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Aset Tanggal Ngawur', 'category_id' => 1, 'location_id' => 1, 'purchase_date' => '01-05-2026'],
     ],
     'assets.index.by-item' => ['method' => 'GET', 'uri' => '/api/v1/assets?item_id=1', 'actor' => $admin],
@@ -222,14 +207,12 @@ $scenarios = [
         'method' => 'PUT',
         'uri' => '/api/v1/assets/2',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['name' => 'Kursi Ergonomis (revisi)', 'category_id' => 1, 'location_id' => 2, 'condition_level' => 'damaged'],
     ],
     'assets.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/assets',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['name' => 'Aset Didaftarkan Staf', 'category_id' => 1, 'location_id' => 1],
     ],
 
@@ -241,32 +224,28 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/units',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'BOX', 'name' => 'Box', 'description' => 'Per dus'],
     ],
     'master.units.store.duplicate' => [
         'method' => 'POST',
         'uri' => '/api/v1/units',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'PCS', 'name' => 'Pcs (duplikat)'],
     ],
     'master.units.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/units',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['code' => 'SET', 'name' => 'Set'],
     ],
     'master.units.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/units/2',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'RIM', 'name' => 'Rim (500 lembar)'],
     ],
-    'master.units.destroy.in-use' => ['method' => 'DELETE', 'uri' => '/api/v1/units/2', 'actor' => $admin, 'csrf' => true],
-    'master.units.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/units/1', 'actor' => $admin, 'csrf' => true],
+    'master.units.destroy.in-use' => ['method' => 'DELETE', 'uri' => '/api/v1/units/2', 'actor' => $admin],
+    'master.units.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/units/1', 'actor' => $admin],
     'master.units.show.missing' => ['method' => 'GET', 'uri' => '/api/v1/units/999', 'actor' => $admin],
     'master.items.index' => ['method' => 'GET', 'uri' => '/api/v1/items', 'actor' => $admin],
     'master.items.index.search' => ['method' => 'GET', 'uri' => '/api/v1/items?search=lenovo', 'actor' => $admin],
@@ -275,7 +254,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/items',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'code' => 'ITM-IT-002',
             'name' => 'Monitor 24 Inch',
@@ -290,7 +268,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/items',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'code' => 'ITM-ATK-002',
             'name' => 'Tinta Printer 664',
@@ -304,31 +281,27 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/items',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'ITM-X-001', 'name' => 'Barang Tanpa Kategori', 'category_id' => 999, 'unit_id' => 1],
     ],
     'master.items.store.invalid-type' => [
         'method' => 'POST',
         'uri' => '/api/v1/items',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'ITM-X-002', 'name' => 'Barang Jenis Ngawur', 'category_id' => 1, 'unit_id' => 1, 'item_type' => 'jasa'],
     ],
     'master.items.store.negative-stock' => [
         'method' => 'POST',
         'uri' => '/api/v1/items',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'ITM-X-003', 'name' => 'Barang Stok Negatif', 'category_id' => 1, 'unit_id' => 1, 'minimum_stock' => -3],
     ],
     'master.items.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/items/1',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'ITM-IT-001', 'name' => 'Laptop Standar (revisi)', 'category_id' => 1, 'unit_id' => 1, 'item_type' => 'asset'],
     ],
-    'master.items.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/items/2', 'actor' => $admin, 'csrf' => true],
+    'master.items.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/items/2', 'actor' => $admin],
     'master.categories.index' => ['method' => 'GET', 'uri' => '/api/v1/categories', 'actor' => $admin],
     'master.categories.index.search' => ['method' => 'GET', 'uri' => '/api/v1/categories?search=perangkat', 'actor' => $admin],
     'master.categories.show' => ['method' => 'GET', 'uri' => '/api/v1/categories/1', 'actor' => $admin],
@@ -336,54 +309,47 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/categories',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'CAT-ANAK', 'name' => 'Kategori Anak', 'description' => 'Turunan kategori IT', 'parent_id' => 1],
     ],
     'master.categories.store.duplicate' => [
         'method' => 'POST',
         'uri' => '/api/v1/categories',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'CAT-IT', 'name' => 'Kategori Duplikat'],
     ],
     'master.categories.store.unknown-parent' => [
         'method' => 'POST',
         'uri' => '/api/v1/categories',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'CAT-YATIM', 'name' => 'Kategori Tanpa Induk', 'parent_id' => 999],
     ],
     'master.categories.update.self-parent' => [
         'method' => 'PUT',
         'uri' => '/api/v1/categories/1',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'CAT-IT', 'name' => 'Perangkat IT', 'parent_id' => 1],
     ],
-    'master.categories.destroy.in-use' => ['method' => 'DELETE', 'uri' => '/api/v1/categories/1', 'actor' => $admin, 'csrf' => true],
+    'master.categories.destroy.in-use' => ['method' => 'DELETE', 'uri' => '/api/v1/categories/1', 'actor' => $admin],
     'master.locations.store' => [
         'method' => 'POST',
         'uri' => '/api/v1/locations',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'LOC-BARU', 'name' => 'Ruang Baru', 'building' => 'Gedung B', 'floor' => 'Lt 1'],
     ],
     'master.locations.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/locations/2',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'LOC-DEV', 'name' => 'Ruang IT (revisi)', 'building' => 'A', 'floor' => 'Lt 3'],
     ],
     'master.locations.store.duplicate' => [
         'method' => 'POST',
         'uri' => '/api/v1/locations',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'LOC-GUG', 'name' => 'Gudang Duplikat'],
     ],
-    'master.locations.destroy.in-use' => ['method' => 'DELETE', 'uri' => '/api/v1/locations/1', 'actor' => $admin, 'csrf' => true],
-    'master.locations.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/locations/2', 'actor' => $admin, 'csrf' => true],
+    'master.locations.destroy.in-use' => ['method' => 'DELETE', 'uri' => '/api/v1/locations/1', 'actor' => $admin],
+    'master.locations.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/locations/2', 'actor' => $admin],
     'master.employees.index' => ['method' => 'GET', 'uri' => '/api/v1/employees', 'actor' => $admin],
     'master.employees.index.search' => ['method' => 'GET', 'uri' => '/api/v1/employees?search=ahmad', 'actor' => $admin],
     'master.employees.show' => ['method' => 'GET', 'uri' => '/api/v1/employees/1', 'actor' => $admin],
@@ -391,7 +357,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/employees',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'employee_number' => 'EMP-002',
             'name' => 'Siti Rahma',
@@ -405,31 +370,27 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/employees',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['employee_number' => 'EMP-001', 'name' => 'Nomor Duplikat'],
     ],
     'master.employees.store.invalid-email' => [
         'method' => 'POST',
         'uri' => '/api/v1/employees',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['employee_number' => 'EMP-003', 'name' => 'Email Salah', 'email' => 'bukan-email'],
     ],
     'master.employees.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/employees/1',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['employee_number' => 'EMP-001', 'name' => 'Ahmad Farhan', 'department' => 'IT', 'is_active' => false],
     ],
-    'master.employees.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/employees/1', 'actor' => $admin, 'csrf' => true],
+    'master.employees.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/employees/1', 'actor' => $admin],
     'master.suppliers.index' => ['method' => 'GET', 'uri' => '/api/v1/suppliers', 'actor' => $admin],
     'master.suppliers.show' => ['method' => 'GET', 'uri' => '/api/v1/suppliers/1', 'actor' => $admin],
     'master.suppliers.store' => [
         'method' => 'POST',
         'uri' => '/api/v1/suppliers',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'code' => 'SUP-002',
             'name' => 'CV Mitra Kantor',
@@ -442,18 +403,16 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/suppliers',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'SUP-001', 'name' => 'Supplier Duplikat'],
     ],
     'master.suppliers.update' => [
         'method' => 'PUT',
         'uri' => '/api/v1/suppliers/1',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['code' => 'SUP-001', 'name' => 'PT Sumber Komputer', 'contact_person' => 'Rina', 'is_active' => false],
     ],
-    'master.suppliers.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/suppliers/1', 'actor' => $admin, 'csrf' => true],
-    'master.destroy.staff' => ['method' => 'DELETE', 'uri' => '/api/v1/suppliers/1', 'actor' => $staff, 'csrf' => true],
+    'master.suppliers.destroy' => ['method' => 'DELETE', 'uri' => '/api/v1/suppliers/1', 'actor' => $admin],
+    'master.destroy.staff' => ['method' => 'DELETE', 'uri' => '/api/v1/suppliers/1', 'actor' => $staff],
 
     // Pengadaan: penerimaan parsial menambah stok barang habis pakai dan
     // mendaftarkan unit aset untuk barang tetap, tanpa transaksi ganda.
@@ -463,7 +422,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/purchases',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => [
             'supplier_id' => 1,
             'purchase_date' => '2026-05-02',
@@ -479,14 +437,12 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/purchases',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['purchase_date' => '02-05-2026', 'details' => []],
     ],
     'procurement.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/purchases',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['purchase_date' => '2026-05-02', 'details' => [['item_id' => 2, 'quantity_ordered' => 1, 'unit_price' => 1000]]],
     ],
     'procurement.show.missing' => ['method' => 'GET', 'uri' => '/api/v1/purchases/999', 'actor' => $admin],
@@ -494,46 +450,40 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/purchases/1/receive',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['details' => [['id' => 1, 'quantity_received' => 4, 'quantity_rejected' => 1]], 'notes' => 'Sebagian tiba'],
     ],
     'procurement.receive.asset' => [
         'method' => 'POST',
         'uri' => '/api/v1/purchases/2/receive',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['details' => [['id' => 3, 'quantity_received' => 2]]],
     ],
     'procurement.receive.over' => [
         'method' => 'POST',
         'uri' => '/api/v1/purchases/1/receive',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['details' => [['id' => 1, 'quantity_received' => 99]]],
     ],
     'procurement.update.received' => [
         'method' => 'PUT',
         'uri' => '/api/v1/purchases/3',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['purchase_date' => '2026-05-03', 'details' => [['item_id' => 2, 'quantity_ordered' => 5, 'unit_price' => 1000]]],
     ],
     'procurement.cancel.draft' => [
         'method' => 'POST',
         'uri' => '/api/v1/purchases/4/cancel',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['reason' => 'Salah input supplier'],
     ],
     'procurement.cancel.received' => [
         'method' => 'POST',
         'uri' => '/api/v1/purchases/3/cancel',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['reason' => 'Batal setelah diterima'],
     ],
-    'procurement.destroy.draft' => ['method' => 'DELETE', 'uri' => '/api/v1/purchases/4', 'actor' => $admin, 'csrf' => true],
-    'procurement.destroy.received' => ['method' => 'DELETE', 'uri' => '/api/v1/purchases/3', 'actor' => $admin, 'csrf' => true],
+    'procurement.destroy.draft' => ['method' => 'DELETE', 'uri' => '/api/v1/purchases/4', 'actor' => $admin],
+    'procurement.destroy.received' => ['method' => 'DELETE', 'uri' => '/api/v1/purchases/3', 'actor' => $admin],
 
     // Stok barang habis pakai: saldo hanya berubah lewat transaksi yang tercatat.
     'stock.index' => ['method' => 'GET', 'uri' => '/api/v1/stock', 'actor' => $admin],
@@ -545,42 +495,36 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/stock/movements',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['item_id' => 2, 'movement_type' => 'in', 'quantity' => 15, 'notes' => 'Sisa stok gudang'],
     ],
     'stock.store.out' => [
         'method' => 'POST',
         'uri' => '/api/v1/stock/movements',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['item_id' => 2, 'movement_type' => 'out', 'quantity' => 3, 'department' => 'Finance'],
     ],
     'stock.store.out.insufficient' => [
         'method' => 'POST',
         'uri' => '/api/v1/stock/movements',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['item_id' => 2, 'movement_type' => 'out', 'quantity' => 99],
     ],
     'stock.store.adjustment.no-reason' => [
         'method' => 'POST',
         'uri' => '/api/v1/stock/movements',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['item_id' => 2, 'movement_type' => 'adjustment', 'quantity' => 2],
     ],
     'stock.store.asset-item' => [
         'method' => 'POST',
         'uri' => '/api/v1/stock/movements',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['item_id' => 1, 'movement_type' => 'in', 'quantity' => 1],
     ],
     'stock.store.unknown-item' => [
         'method' => 'POST',
         'uri' => '/api/v1/stock/movements',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['item_id' => 999, 'movement_type' => 'in', 'quantity' => 1],
     ],
 
@@ -594,49 +538,42 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/assignments',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'employee_id' => 1, 'location_id' => 2, 'condition_out' => 'good', 'notes' => 'Penempatan tetap'],
     ],
     'assignments.store.occupied' => [
         'method' => 'POST',
         'uri' => '/api/v1/assignments',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 3, 'employee_id' => 1, 'location_id' => 2],
     ],
     'assignments.store.on-loan' => [
         'method' => 'POST',
         'uri' => '/api/v1/assignments',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 4, 'employee_id' => 1, 'location_id' => 2],
     ],
     'assignments.store.missing-employee' => [
         'method' => 'POST',
         'uri' => '/api/v1/assignments',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'employee_id' => 999, 'location_id' => 2],
     ],
     'assignments.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/assignments',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'employee_id' => 1, 'location_id' => 2],
     ],
     'assignments.return' => [
         'method' => 'POST',
         'uri' => '/api/v1/assignments/1/return',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['return_location_id' => 1, 'condition_in' => 'fair', 'notes' => 'Kembali lengkap'],
     ],
     'assignments.return.already-returned' => [
         'method' => 'POST',
         'uri' => '/api/v1/assignments/1/return',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['return_location_id' => 1, 'condition_in' => 'good'],
     ],
 
@@ -648,49 +585,42 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/loans',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'employee_id' => 1, 'due_at' => '2026-12-31', 'purpose' => 'Keperluan dinas luar', 'condition_out' => 'good'],
     ],
     'loans.store.already-loaned' => [
         'method' => 'POST',
         'uri' => '/api/v1/loans',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 4, 'employee_id' => 1],
     ],
     'loans.store.maintenance' => [
         'method' => 'POST',
         'uri' => '/api/v1/loans',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 5, 'employee_id' => 1],
     ],
     'loans.store.assigned' => [
         'method' => 'POST',
         'uri' => '/api/v1/loans',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 3, 'employee_id' => 1],
     ],
     'loans.store.invalid-due' => [
         'method' => 'POST',
         'uri' => '/api/v1/loans',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'employee_id' => 1, 'due_at' => '01-06-2026'],
     ],
     'loans.return' => [
         'method' => 'POST',
         'uri' => '/api/v1/loans/1/return',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['return_location_id' => 1, 'condition_in' => 'good', 'notes' => 'Kembali tanpa kerusakan'],
     ],
     'loans.return.already-returned' => [
         'method' => 'POST',
         'uri' => '/api/v1/loans/1/return',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['return_location_id' => 1, 'condition_in' => 'good'],
     ],
 
@@ -703,43 +633,37 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/transfers',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'to_location_id' => 2, 'transfer_date' => '2026-05-03', 'reason' => 'Relokasi ruang kerja', 'to_holder_name' => 'Ahmad Farhan'],
     ],
     'transfers.store.same-location' => [
         'method' => 'POST',
         'uri' => '/api/v1/transfers',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'to_location_id' => 1],
     ],
     'transfers.store.pending-exists' => [
         'method' => 'POST',
         'uri' => '/api/v1/transfers',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 5, 'to_location_id' => 1],
     ],
     'transfers.store.disposed' => [
         'method' => 'POST',
         'uri' => '/api/v1/transfers',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 6, 'to_location_id' => 1],
     ],
     'transfers.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/transfers',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'to_location_id' => 2],
     ],
-    'transfers.complete' => ['method' => 'POST', 'uri' => '/api/v1/transfers/1/complete', 'actor' => $admin, 'csrf' => true],
+    'transfers.complete' => ['method' => 'POST', 'uri' => '/api/v1/transfers/1/complete', 'actor' => $admin],
     'transfers.cancel' => [
         'method' => 'POST',
         'uri' => '/api/v1/transfers/1/cancel',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['reason' => 'Ruang tujuan masih dipakai'],
     ],
 
@@ -751,49 +675,42 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'maintenance_type' => 'preventive', 'maintenance_date' => '2026-05-03', 'vendor' => 'CV Servis Elektronik', 'cost' => 250000, 'damage_description' => 'Pembersihan dan pengecekan berkala'],
     ],
     'maintenances.store.ongoing' => [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 5, 'maintenance_date' => '2026-05-03'],
     ],
     'maintenances.store.on-loan' => [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 4, 'maintenance_date' => '2026-05-03'],
     ],
     'maintenances.store.invalid-date' => [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'maintenance_date' => '03-05-2026'],
     ],
     'maintenances.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'maintenance_date' => '2026-05-03'],
     ],
     'maintenances.complete' => [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances/1/complete',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['work_result' => 'Modul daya diganti dan diuji 30 menit', 'cost' => 780000, 'next_schedule' => '2026-11-02'],
     ],
     'maintenances.complete.already-done' => [
         'method' => 'POST',
         'uri' => '/api/v1/maintenances/2/complete',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['work_result' => 'Sudah selesai sebelumnya'],
     ],
 
@@ -804,35 +721,30 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/disposals',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'disposal_date' => '2026-05-04', 'reason' => 'Rusak berat dan tidak ekonomis diperbaiki', 'method' => 'destroyed', 'document_reference' => 'BA-2026-005', 'approved_by_name' => 'Direktur Operasional'],
     ],
     'disposals.store.already-disposed' => [
         'method' => 'POST',
         'uri' => '/api/v1/disposals',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 6, 'reason' => 'Penghapusan ulang'],
     ],
     'disposals.store.on-loan' => [
         'method' => 'POST',
         'uri' => '/api/v1/disposals',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 4, 'reason' => 'Masih dipinjam'],
     ],
     'disposals.store.no-reason' => [
         'method' => 'POST',
         'uri' => '/api/v1/disposals',
         'actor' => $admin,
-        'csrf' => true,
         'payload' => ['asset_id' => 1],
     ],
     'disposals.store.staff' => [
         'method' => 'POST',
         'uri' => '/api/v1/disposals',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 1, 'reason' => 'Coba hapus oleh staf'],
     ],
     // Aset yang sudah dihapus ditolak pada transaksi operasional berikutnya.
@@ -840,7 +752,6 @@ $scenarios = [
         'method' => 'POST',
         'uri' => '/api/v1/loans',
         'actor' => $staff,
-        'csrf' => true,
         'payload' => ['asset_id' => 6, 'employee_id' => 1],
     ],
 
@@ -859,13 +770,34 @@ $scenarios = [
     'activity-logs.index.staff' => ['method' => 'GET', 'uri' => '/api/v1/activity-logs', 'actor' => $staff],
     'activity-logs.actions' => ['method' => 'GET', 'uri' => '/api/v1/activity-logs/actions', 'actor' => $admin],
 
+    'auth.login' => [
+        'method' => 'POST',
+        'uri' => '/api/v1/auth/login',
+        'payload' => ['email' => 'admin@kantor.id', 'password' => 'Inventra#2026'],
+    ],
+    'auth.login.invalid' => [
+        'method' => 'POST',
+        'uri' => '/api/v1/auth/login',
+        'payload' => ['email' => 'admin@kantor.id', 'password' => 'kata-sandi-salah'],
+    ],
+    'auth.login.inactive' => [
+        'method' => 'POST',
+        'uri' => '/api/v1/auth/login',
+        'payload' => ['email' => 'nonaktif@kantor.id', 'password' => 'Inventra#2026'],
+    ],
+    'auth.login.locked' => [
+        'method' => 'POST',
+        'uri' => '/api/v1/auth/login',
+        'payload' => ['email' => 'terkunci@kantor.id', 'password' => 'Inventra#2026'],
+    ],
+    'auth.me' => ['method' => 'GET', 'uri' => '/api/v1/auth/me', 'actor' => $admin],
+    'auth.logout' => ['method' => 'POST', 'uri' => '/api/v1/auth/logout', 'actor' => $staff],
     'auth.unauthenticated' => ['method' => 'GET', 'uri' => '/api/v1/assets'],
-    // Tanpa sesi DAN tanpa token: 401 harus menang atas 403.
-    'auth.unauthenticated.post' => ['method' => 'POST', 'uri' => '/api/v1/assets', 'payload' => ['name' => 'Tanpa sesi']],
-    'csrf.invalid' => ['method' => 'POST', 'uri' => '/api/v1/assets', 'actor' => $admin, 'payload' => ['name' => 'Tanpa token']],
+    // Tanpa token: 401 harus menang atas 403.
+    'auth.unauthenticated.post' => ['method' => 'POST', 'uri' => '/api/v1/assets', 'payload' => ['name' => 'Tanpa token']],
     'route.not-found' => ['method' => 'GET', 'uri' => '/api/v1/tidak-ada', 'actor' => $admin],
     // Token valid supaya request benar-benar sampai ke resolusi rute.
-    'route.method-mismatch' => ['method' => 'PATCH', 'uri' => '/api/v1/assets/1', 'actor' => $admin, 'csrf' => true],
+    'route.method-mismatch' => ['method' => 'PATCH', 'uri' => '/api/v1/assets/1', 'actor' => $admin],
 ];
 
 /**
@@ -922,7 +854,7 @@ function runScenario(array $scenario): array
 function normalize(mixed $value): mixed
 {
     if (!is_array($value)) {
-        return is_string($value) ? maskGeneratedCode($value) : $value;
+        return is_string($value) ? maskVolatileText($value) : $value;
     }
 
     $normalized = [];
@@ -935,10 +867,17 @@ function normalize(mixed $value): mixed
     return $normalized;
 }
 
-/** Kode aset yang di-generate otomatis mengikuti pola AST-<tahun>-<acak>. */
-function maskGeneratedCode(string $value): string
+/**
+ * Teks yang berubah antarjalan: kode aset otomatis (AST-<tahun>-<acak>) dan sisa
+ * menit pada pesan akun terkunci yang dihitung dari waktu sekarang.
+ */
+function maskVolatileText(string $value): string
 {
-    return (string)preg_replace('/AST-\d{4}-[A-Z0-9]{5}/', '<kode-otomatis>', $value);
+    return (string)preg_replace(
+        ['/AST-\d{4}-[A-Z0-9]{5}/', '/Coba lagi dalam \d+ menit/'],
+        ['<kode-otomatis>', 'Coba lagi dalam <menit> menit'],
+        $value
+    );
 }
 
 $results = [];

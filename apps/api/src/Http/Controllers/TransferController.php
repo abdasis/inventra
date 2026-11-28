@@ -54,7 +54,7 @@ final class TransferController
         $this->requireAdmin();
 
         $result = $this->service->create($request->json(), $this->actorName());
-        Response::message($result['message'], 201, $result['data']);
+        Response::success($result['data'], null, 201);
     }
 
     public function complete(Request $request): void
@@ -62,7 +62,7 @@ final class TransferController
         $this->requireAdmin();
 
         $result = $this->service->complete($this->transferId($request), $request->json(), $this->actorName());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     public function cancel(Request $request): void
@@ -70,7 +70,7 @@ final class TransferController
         $this->requireAdmin();
 
         $result = $this->service->cancel($this->transferId($request), $request->json());
-        Response::message($result['message'], 200, $result['data']);
+        Response::success($result['data']);
     }
 
     private function requireAdmin(): void

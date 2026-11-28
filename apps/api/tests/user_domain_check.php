@@ -78,7 +78,7 @@ assert($thrown->errors()['email'] === 'Email wajib diisi.');
 
 // --- presentasi
 $p = UserDTO::fromRow($userRepository->find($adminId));
-$expected = ['id', 'name', 'email', 'role', 'is_active', 'last_login_at', 'created_at', 'updated_at', 'role_label', 'role_badge_class', 'status_label', 'last_login_formatted'];
+$expected = ['id', 'name', 'email', 'role', 'is_active', 'last_login_at', 'created_at', 'updated_at', 'role_label', 'status_label', 'last_login_formatted'];
 assert(array_keys($p) === $expected, 'key response tidak sesuai kontrak');
 assert($p['is_active'] === true);
 assert($p['role'] === 'admin');

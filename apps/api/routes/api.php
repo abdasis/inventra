@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 use Inventra\Api\Http\Controllers\AssetController;
 use Inventra\Api\Http\Controllers\ActivityLogController;
+use Inventra\Api\Http\Controllers\AuthController;
 use Inventra\Api\Http\Controllers\AssignmentController;
 use Inventra\Api\Http\Controllers\CategoryController;
 use Inventra\Api\Http\Controllers\DisposalController;
@@ -27,9 +28,9 @@ use Inventra\Api\Http\Controllers\TransferController;
 use Inventra\Api\Http\Controllers\UnitController;
 use Inventra\Api\Http\Controllers\UserController;
 use Inventra\Api\Http\Middleware\AuthGuard;
-use Inventra\Api\Http\Middleware\CsrfGuard;
 use Inventra\Api\Http\Request;
 use Inventra\Api\Http\Router;
+use Inventra\Core\Exceptions\MethodNotAllowedException;
 use Inventra\Core\Actions\Asset\CheckInAssetAction;
 use Inventra\Core\Actions\Asset\CheckOutAssetAction;
 use Inventra\Core\Actions\Asset\CreateAssetAction;
@@ -86,12 +87,14 @@ use Inventra\Core\Repositories\LocationRepository;
 use Inventra\Core\Repositories\MovementRepository;
 use Inventra\Core\Repositories\PurchaseRepository;
 use Inventra\Core\Repositories\ReportRepository;
+use Inventra\Core\Repositories\SessionRepository;
 use Inventra\Core\Repositories\StockRepository;
 use Inventra\Core\Repositories\SupplierRepository;
 use Inventra\Core\Repositories\UnitRepository;
 use Inventra\Core\Repositories\UserRepository;
 use Inventra\Core\Services\AssetService;
 use Inventra\Core\Services\AssignmentService;
+use Inventra\Core\Services\AuthService;
 use Inventra\Core\Services\CategoryService;
 use Inventra\Core\Services\DisposalService;
 use Inventra\Core\Services\EmployeeService;
@@ -111,10 +114,28 @@ use Inventra\Core\Validation\UserInput;
 return static function (Request $request): Router {
     $router = new Router();
 
-    // Auth diperiksa lebih dulu, baru CSRF, dan keduanya sebelum resolusi rute.
-    $router->setGlobalGuards([new AuthGuard(), new CsrfGuard()]);
-
     $ipAddress = $request->ip();
+
+    // Seluruh endpoint selain POST /auth/login dijaga Bearer token, sebelum
+    // resolusi rute. Method yang tidak cocok dijawab 405, bukan 404.
+    $authService = new AuthService(
+        new UserRepository(),
+        new SessionRepository(),
+        (int)(getenv('SESSION_TTL_HOURS') ?: 24),
+        $ipAddress,
+    );
+    $router->setGlobalGuards([new AuthGuard($authService)]);
+    $router->setMethodNotAllowed(static function (Request $request): void {
+        throw new MethodNotAllowedException(
+            'Metode ' . $request->method() . ' tidak didukung untuk endpoint ' . $request->path() . '.'
+        );
+    });
+
+    $authController = new AuthController($authService);
+
+    $router->add('POST', '/auth/login', static fn (Request $request) => $authController->login($request));
+    $router->add('GET', '/auth/me', static fn () => $authController->me());
+    $router->add('POST', '/auth/logout', static fn (Request $request) => $authController->logout($request));
 
     $assetRepository = new AssetRepository();
     $movementRepository = new MovementRepository();

@@ -9,7 +9,7 @@ use Inventra\Core\Enums\MaintenanceType;
 
 /**
  * Satu baris pemeliharaan aset siap tampil. Nama aset diisi dari join daftar,
- * sedangkan label jenis, label/badge status, dan format rupiah biaya dihitung di
+ * sedangkan label jenis, label status, dan format rupiah biaya dihitung di
  * sini supaya frontend tidak perlu tahu aturan tampilannya.
  */
 final readonly class AssetMaintenanceDTO
@@ -78,7 +78,6 @@ final readonly class AssetMaintenanceDTO
             'next_schedule' => $this->nextSchedule,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
-            'status_badge' => $this->status->badgeClass(),
             'performed_by_name' => $this->performedByName,
             'completed_at' => $this->completedAt,
             'notes' => $this->notes,

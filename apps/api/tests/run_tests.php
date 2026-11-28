@@ -10,7 +10,7 @@ use Inventra\Core\Actions\User\DeleteUserAction;
 use Inventra\Core\Actions\User\GuardLastActiveAdminAction;
 use Inventra\Core\Actions\User\ToggleUserActiveAction;
 use Inventra\Core\Actions\User\UpdateUserAction;
-use Inventra\Core\Auth\Csrf;
+use Inventra\Core\Auth\Auth;
 use Inventra\Core\Database\Connection;
 use Inventra\Core\DTO\AssetDTO;
 use Inventra\Core\Enums\AssetCondition;
@@ -22,6 +22,7 @@ use Inventra\Core\Repositories\AssetRepository;
 use Inventra\Core\Repositories\CategoryRepository;
 use Inventra\Core\Repositories\LocationRepository;
 use Inventra\Core\Repositories\MovementRepository;
+use Inventra\Core\Repositories\SessionRepository;
 use Inventra\Core\Repositories\UserRepository;
 
 echo "=== Running Inventra Core Self-Check Tests ===\n\n";
@@ -115,8 +116,8 @@ assert((int)$recent[1]['to_location_id'] === 2);
 
 echo "PASSED\n";
 
-// 3. Auth foundation: password hashing, CSRF, UserRole, UserRepository, ActivityLogRepository
-echo "[TEST 3] Testing Auth foundation (hashing, CSRF, users, activity log)... ";
+// 3. Auth foundation: password hashing, sesi token, UserRole, UserRepository, ActivityLogRepository
+echo "[TEST 3] Testing Auth foundation (hashing, sessions, users, activity log)... ";
 
 // Tabel users dan activity_logs sudah ikut terbuat dari skema bersama di atas.
 
@@ -125,25 +126,11 @@ $hash = password_hash('Inventra#2026', PASSWORD_DEFAULT);
 assert(password_verify('Inventra#2026', $hash) === true);
 assert(password_verify('kata-sandi-salah', $hash) === false);
 
-// CSRF token lifecycle
-$_SESSION = [];
-$token = Csrf::token();
-assert($token !== '');
-assert(Csrf::validate($token) === true);
-assert(Csrf::validate('token-palsu') === false);
-assert(Csrf::validate(null) === false);
-assert(Csrf::validate('') === false);
-assert(str_contains(Csrf::field(), $token) === true);
-Csrf::rotate();
-assert(Csrf::validate($token) === false);
-assert(Csrf::validate(Csrf::token()) === true);
-
 // UserRole
 assert(UserRole::Admin->isAdmin() === true);
 assert(UserRole::Staff->isAdmin() === false);
 assert(UserRole::Admin->label() !== '');
 assert(UserRole::Staff->label() !== '');
-assert(UserRole::Admin->badgeClass() !== '');
 
 // UserRepository
 $userRepository = new UserRepository($sqlite);
@@ -162,6 +149,28 @@ assert($byEmail !== null);
 assert(isset($byEmail['password_hash']) === true);
 assert(password_verify('Inventra#2026', $byEmail['password_hash']) === true);
 assert(array_key_exists('locked_until', $byEmail) === true);
+
+// Sesi token: dibuat, dibaca selama berlaku, dan dihapus saat logout.
+$sessions = new SessionRepository($sqlite);
+$token = str_repeat('a', 64);
+$now = date('Y-m-d H:i:s');
+$sessions->create($token, $adminId, date('Y-m-d H:i:s', time() + 3600), $now);
+$sessionUser = $sessions->findUserByToken($token, $now);
+assert($sessionUser !== null);
+assert((int)$sessionUser['id'] === $adminId);
+assert(array_key_exists('password_hash', $sessionUser) === false);
+assert($sessions->findUserByToken($token, date('Y-m-d H:i:s', time() + 7200)) === null);
+$sessions->delete($token);
+assert($sessions->findUserByToken($token, $now) === null);
+
+// Auth hanya menampung user hasil validasi token pada request berjalan.
+Auth::setUser($byEmail);
+assert(Auth::check() === true);
+assert(Auth::id() === $adminId);
+assert(Auth::isAdmin() === true);
+Auth::forget();
+assert(Auth::check() === false);
+assert(Auth::id() === null);
 
 $staffId = $userRepository->create(
     'Staf Inventra',
